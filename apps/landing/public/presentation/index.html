@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAFE — Interactive Presentation | Compound-AI Factorial Evaluation</title>
+  <meta name="description" content="Interactive presentation for CAFE (Compound-AI Factorial Evaluation, EMNLP 2026 System Demonstrations): experimental design and mixed-effects models for evaluating RAG pipelines, AI agents, and LLM workflows." />
+  <link rel="icon" href="../favicon.ico" sizes="48x48" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./assets/reveal/reveal.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- Minimal top chrome (hidden on Slide 1) -->
+  <div class="deck-hud-top hidden" id="deck-hud-top">
+    <div class="hud-brand">
+      <svg width="30" height="30" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M20 25c0-5 4-6 4-11M24 25c0-4 3-5 6-7M20 25c0-4-2-5-5-6" stroke="#1d1b18" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M13 24h18v6a9 9 0 0 1-9 9h0a9 9 0 0 1-9-9v-6Z" stroke="#1d1b18" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M31 26h3a4 4 0 0 1 0 8h-3" stroke="#1d1b18" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="24" cy="12" r="3.4" fill="#e6a600"/>
+        <circle cx="31" cy="17" r="3" fill="#e6a600"/>
+        <circle cx="14.5" cy="18" r="3" fill="#e6a600"/>
+        <circle cx="22" cy="31" r="5.2" fill="#f7f4ee" stroke="#1d1b18" stroke-width="1.6"/>
+        <path d="M19.7 31.2l1.6 1.6 2.9-3.2" stroke="#8f6100" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>CAFE<span class="hud-brand-dot">.</span></span>
+    </div>
+    <div class="hud-section">
+      <span class="hud-section-dot"></span>
+      <span id="hud-section-label"></span>
+    </div>
+  </div>
+
+  <!-- Minimal slide counter + discreet web navigation / fullscreen controls -->
+  <div class="deck-hud-web">
+    <a class="hud-web-btn" href="../">← cafe-ai.de</a>
+    <button class="hud-web-btn" id="btn-fullscreen" type="button" title="Toggle fullscreen (F)">⛶ Fullscreen</button>
+  </div>
+  <div class="deck-hud-bottom" id="hud-counter"><strong>01</strong> / 23</div>
+
+  <div class="reveal">
+    <div class="slides">
+
+
+
+      <!-- ================================================================
+           SLIDE 1: ACADEMIC TITLE SLIDE
+           ================================================================ -->
+      <section class="title-slide" data-section="Introduction">
+        <div class="title-top-bar">
+          <div class="title-brand">
+            <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M20 25c0-5 4-6 4-11M24 25c0-4 3-5 6-7M20 25c0-4-2-5-5-6" stroke="#1d1b18" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M13 24h18v6a9 9 0 0 1-9 9h0a9 9 0 0 1-9-9v-6Z" stroke="#1d1b18" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M31 26h3a4 4 0 0 1 0 8h-3" stroke="#1d1b18" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="24" cy="12" r="3.4" fill="#e6a600"/>
+              <circle cx="31" cy="17" r="3" fill="#e6a600"/>
+              <circle cx="14.5" cy="18" r="3" fill="#e6a600"/>
+              <circle cx="22" cy="31" r="5.2" fill="#f7f4ee" stroke="#1d1b18" stroke-width="1.6"/>
+              <path d="M19.7 31.2l1.6 1.6 2.9-3.2" stroke="#8f6100" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="font-mono" style="font-size:13px;color:#6d6354;">ACL Anthology: 2026.emnlp-demos.50 · EMNLP 2026 System Demonstrations</span>
+          </div>
+          <img src="./assets/logos/emnlp2026_logo.png" alt="EMNLP 2026" style="height:42px;" />
+        </div>
+
+        <div class="title-main-block">
+          <h1 class="title-h1">
+            CAFE<span class="dot">.</span> <span class="acr-u">C</span>ompound-<span class="acr-u">A</span>I <span class="acr-u">F</span>actorial <span class="acr-u">E</span>valuation
+          </h1>
+          <p class="title-sub">
+            An open-source platform that applies experimental design to the evaluation of RAG pipelines, AI agents, and LLM workflows.
+          </p>
+
+          <div class="title-outline">
+            <div class="outline-item">
+              <div class="o-num">Part 1</div>
+              <div class="o-txt">Compound AI systems and how papers evaluate them</div>
+            </div>
+            <div class="outline-item">
+              <div class="o-num">Part 2</div>
+              <div class="o-txt">Evaluation drawbacks and a statistician's approach</div>
+            </div>
+            <div class="outline-item">
+              <div class="o-num">Part 3</div>
+              <div class="o-txt">How we implemented this in CAFE</div>
+            </div>
+            <div class="outline-item">
+              <div class="o-num">Part 4</div>
+              <div class="o-txt">Outlook, limitations, and summary</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="title-footer">
+          <div>
+            <div class="title-authors">
+              Fabian Lukassen<sup>1,2</sup> · Christoph Weisser<sup>2</sup> · Thomas Kneib<sup>1</sup> · Alexander Silbersdorff<sup>1</sup>
+            </div>
+            <div class="title-affil">
+              <sup>1</sup> University of Göttingen &nbsp;&nbsp; <sup>2</sup> Bielefeld University of Applied Sciences and Arts (HSBI) &nbsp;&nbsp; · &nbsp;&nbsp; cafe-ai.de
+            </div>
+          </div>
+          <div class="logo-strip" style="padding-right:34px;">
+            <img src="./assets/logos/goettingen_logo.svg" alt="University of Göttingen" style="height:32px;" />
+            <img src="./assets/logos/hsbi_logo_black.svg" alt="HSBI" style="height:22px;" />
+          </div>
+        </div>
+
+      </section>
+
+
+
+      <!-- ================================================================
+           SLIDE 2: PART 1 — STEP-BY-STEP ANIMATED CAIS PIPELINE
+           ================================================================ -->
+      <section id="slide-cais" data-section="01 · Compound AI & Evaluation">
+        <div class="slide-header">
+          <div class="slide-kicker">01 · Compound AI &amp; Evaluation</div>
+          <h2 class="slide-title">Modern AI applications are compound AI systems</h2>
+          <p class="slide-lead">A production AI system is rarely a single model call. Several components work in sequence.</p>
+        </div>
+
+        <!-- Invisible Reveal.js arrow-key step triggers (Steps 1..4) -->
+        <span class="fragment cais-step-trigger" data-fragment-index="0" aria-hidden="true"></span>
+        <span class="fragment cais-step-trigger" data-fragment-index="1" aria-hidden="true"></span>
+        <span class="fragment cais-step-trigger" data-fragment-index="2" aria-hidden="true"></span>
+        <span class="fragment cais-step-trigger" data-fragment-index="3" aria-hidden="true"></span>
+
+        <div class="slide-body">
+          <!-- STEP 0: Clean question-only opening hook -->
+          <div class="cais-intro-card" id="cais-intro-view">
+            <div class="cais-intro-kicker">Customer Support Assistant · Example Ticket</div>
+            <div class="cais-intro-quote">“Our annual plan auto-renewed 5 days ago. Can we still switch to monthly billing and get a pro-rata refund?”</div>
+            <div class="cais-intro-sub">A general language model has no access to internal company billing policies. Answering accurately requires a multi-stage system.</div>
+          </div>
+
+          <!-- STEPS 1..4: Animated pipeline diagram + dynamic concrete example below -->
+          <div class="cais-pipeline-view" id="cais-pipeline-view">
+            <div class="cais-diagram-wrap">
+              <div class="cais-top-strip">
+                <div class="cais-query-pill">
+                  <span class="q-tag">Customer query</span>
+                  <span>“Our annual plan auto-renewed 5 days ago. Can we still switch to monthly billing and get a pro-rata refund?”</span>
+                </div>
+                <span class="pill pill-amber" id="cais-step-badge">Step 1 of 4 · Retrieval</span>
+              </div>
+
+              <svg viewBox="0 0 1100 176" style="width:100%;height:164px;display:block;overflow:visible;">
+                <defs>
+                  <marker id="cais-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#8f6100"/>
+                  </marker>
+                  <marker id="cais-arr-sub" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#6d6354"/>
+                  </marker>
+                </defs>
+
+                <!-- Stacked Policy Documents source on top of Retrieval -->
+                <g>
+                  <rect x="208" y="2" width="144" height="32" rx="4" fill="#f2ece0" stroke="#c4b8a1" stroke-width="1"/>
+                  <rect x="203" y="6" width="144" height="32" rx="4" fill="#faf6ec" stroke="#c4b8a1" stroke-width="1.1"/>
+                  <rect x="198" y="10" width="144" height="32" rx="4" fill="#ffffff" stroke="#b9ad97" stroke-width="1.2"/>
+                  <text x="270" y="30" fill="#383128" font-family="IBM Plex Mono" font-size="11" font-weight="600" text-anchor="middle">Policy docs (2k)</text>
+                  <line x1="275" y1="42" x2="275" y2="68" stroke="#6d6354" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#cais-arr-sub)"/>
+                </g>
+
+                <!-- Chatbot Rules source on top of Prompt -->
+                <g>
+                  <rect x="593" y="10" width="144" height="32" rx="4" fill="#eaf2f7" stroke="#a8c5d9" stroke-width="1.2"/>
+                  <text x="665" y="30" fill="#2b648a" font-family="IBM Plex Mono" font-size="11" font-weight="600" text-anchor="middle">Chatbot rules</text>
+                  <line x1="665" y1="42" x2="665" y2="68" stroke="#2b648a" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#cais-arr-sub)"/>
+                </g>
+
+                <!-- Input node -->
+                <rect x="12" y="76" width="132" height="66" rx="6" fill="#faf6ec" stroke="#c4b8a1" stroke-width="1.4"/>
+                <text x="78" y="105" fill="#1d1b18" font-family="IBM Plex Sans" font-size="14" font-weight="600" text-anchor="middle">User</text>
+                <text x="78" y="124" fill="#6d6354" font-family="IBM Plex Sans" font-size="12.5" text-anchor="middle">question</text>
+
+                <!-- Arrows -->
+                <line id="cais-arr-0" class="cais-arrow-path" x1="144" y1="109" x2="188" y2="109" stroke="#b9ad97" stroke-width="1.8" marker-end="url(#cais-arr)"/>
+                <line id="cais-arr-1" class="cais-arrow-path" x1="355" y1="109" x2="383" y2="109" stroke="#b9ad97" stroke-width="1.8" marker-end="url(#cais-arr)"/>
+                <line id="cais-arr-2" class="cais-arrow-path" x1="550" y1="109" x2="578" y2="109" stroke="#b9ad97" stroke-width="1.8" marker-end="url(#cais-arr)"/>
+                <line id="cais-arr-3" class="cais-arrow-path" x1="745" y1="109" x2="773" y2="109" stroke="#b9ad97" stroke-width="1.8" marker-end="url(#cais-arr)"/>
+                <line id="cais-arr-4" class="cais-arrow-path" x1="940" y1="109" x2="968" y2="109" stroke="#b9ad97" stroke-width="1.8" marker-end="url(#cais-arr)"/>
+
+                <!-- Node 1: Retrieval -->
+                <g class="cais-node" data-cais="retrieve">
+                  <rect class="node-box" x="195" y="72" width="160" height="74" rx="6" fill="#ffffff" stroke="#c4b8a1" stroke-width="1.4"/>
+                  <text x="275" y="100" fill="#8f6100" font-family="IBM Plex Mono" font-size="11" font-weight="600" text-anchor="middle">01 · RETRIEVAL</text>
+                  <text x="275" y="125" fill="#1d1b18" font-family="IBM Plex Serif" font-size="17" font-weight="700" text-anchor="middle">Find passages</text>
+                </g>
+
+                <!-- Node 2: Reranking -->
+                <g class="cais-node" data-cais="rerank">
+                  <rect class="node-box" x="390" y="72" width="160" height="74" rx="6" fill="#ffffff" stroke="#c4b8a1" stroke-width="1.4"/>
+                  <text x="470" y="100" fill="#2b648a" font-family="IBM Plex Mono" font-size="11" font-weight="600" text-anchor="middle">02 · RERANKING</text>
+                  <text x="470" y="125" fill="#1d1b18" font-family="IBM Plex Serif" font-size="17" font-weight="700" text-anchor="middle">Filter &amp; order</text>
+                </g>
+
+                <!-- Node 3: Prompt -->
+                <g class="cais-node" data-cais="prompt">
+                  <rect class="node-box" x="585" y="72" width="160" height="74" rx="6" fill="#ffffff" stroke="#c4b8a1" stroke-width="1.4"/>
+                  <text x="665" y="100" fill="#2c7847" font-family="IBM Plex Mono" font-size="11" font-weight="600" text-anchor="middle">03 · PROMPT</text>
+                  <text x="665" y="125" fill="#1d1b18" font-family="IBM Plex Serif" font-size="17" font-weight="700" text-anchor="middle">Assemble context</text>
+                </g>
+
+                <!-- Node 4: Model -->
+                <g class="cais-node" data-cais="model">
+                  <rect class="node-box" x="780" y="72" width="160" height="74" rx="6" fill="#ffffff" stroke="#c4b8a1" stroke-width="1.4"/>
+                  <text x="860" y="100" fill="#8f6100" font-family="IBM Plex Mono" font-size="11" font-weight="600" text-anchor="middle">04 · MODEL (LLM)</text>
+                  <text x="860" y="125" fill="#1d1b18" font-family="IBM Plex Serif" font-size="17" font-weight="700" text-anchor="middle">Write answer</text>
+                </g>
+
+                <!-- Output node -->
+                <rect id="cais-out-box" x="975" y="76" width="114" height="66" rx="6" fill="#faf6ec" stroke="#c4b8a1" stroke-width="1.4"/>
+                <text x="1032" y="105" fill="#1d1b18" font-family="IBM Plex Sans" font-size="14" font-weight="600" text-anchor="middle">Final</text>
+                <text x="1032" y="124" fill="#6d6354" font-family="IBM Plex Sans" font-size="12.5" text-anchor="middle">answer</text>
+
+                <!-- Dynamic flying documents & data packets layer -->
+                <g id="cais-flow-layer"></g>
+              </svg>
+            </div>
+
+            <!-- Dynamic stage example panel below pipeline -->
+            <div class="cais-spotlight" id="cais-spotlight"></div>
+          </div>
+        </div>
+
+      </section>
+
+
+
+      <!-- ================================================================
+           SLIDE 3: PART 1 — HOW AI METHODS ARE EVALUATED TODAY
+           ================================================================ -->
+      <section id="slide-eval-today" data-section="01 · Compound AI & Evaluation">
+        <div class="slide-header">
+          <div class="slide-kicker">01 · Compound AI &amp; Evaluation</div>
+          <h2 class="slide-title">How AI methods are usually evaluated today</h2>
+          <p class="slide-lead">Teams test two pipeline variants on a fixed Q&amp;A set, grade every reply with an LLM judge, and compare their two averages.</p>
+        </div>
+
+        <div class="slide-body">
+          <div class="ev-pipeline" id="ev-pipeline">
+            <!-- STEP 1: Q&A TEST SET -->
+            <div class="ev-card" data-ev-step="1">
+              <div class="ev-card-head">
+                <div class="ev-icon ev-icon-amber">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="8" y1="13" x2="16" y2="13"/>
+                    <line x1="8" y1="17" x2="13" y2="17"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="ev-kicker" style="color:#8f6100;">01 · Q&amp;A test set</div>
+                  <div class="ev-title">Questions &amp; gold</div>
+                </div>
+              </div>
+
+              <div class="ev-sub-lbl">Example support pairs (N = 50)</div>
+              <div class="ev-stack">
+                <div class="ev-qa-box">
+                  <div class="ev-q"><span class="ev-qid">Q1</span> Auto-renewed 5 days ago, refund?</div>
+                  <div class="ev-gold"><strong>Gold:</strong> Terms § 4.2 (14-day grace) + Billing Portal</div>
+                </div>
+                <div class="ev-qa-box">
+                  <div class="ev-q"><span class="ev-qid">Q2</span> Enable SAML SSO after upgrade?</div>
+                  <div class="ev-gold"><strong>Gold:</strong> Admin &gt; Security &gt; upload IdP metadata</div>
+                </div>
+                <div class="ev-qa-box">
+                  <div class="ev-q"><span class="ev-qid">Q3</span> Remove 5 unused seats mid-cycle?</div>
+                  <div class="ev-gold"><strong>Gold:</strong> Takes effect at next billing cycle</div>
+                </div>
+              </div>
+              <div class="ev-foot">Every system answers the exact same test set.</div>
+            </div>
+
+            <div class="ev-arrow">→</div>
+
+            <!-- STEP 2: TWO SYSTEMS GENERATING REPLIES -->
+            <div class="ev-card" data-ev-step="2">
+              <div class="ev-card-head">
+                <div class="ev-icon ev-icon-blue">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="4" width="16" height="16" rx="3"/>
+                    <rect x="9" y="9" width="6" height="6" rx="1"/>
+                    <line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/>
+                    <line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/>
+                    <line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="15" x2="4" y2="15"/>
+                    <line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="15" x2="23" y2="15"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="ev-kicker" style="color:#2b648a;">02 · Two systems</div>
+                  <div class="ev-title">Generate replies</div>
+                </div>
+              </div>
+
+              <div class="ev-sys-box ev-sys-a">
+                <div class="ev-sys-head">
+                  <span class="ev-sys-name">
+                    <svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="14" height="14" rx="3"/><circle cx="10" cy="10" r="2.5"/></svg>
+                    System A · No retrieval
+                  </span>
+                  <span class="ev-sys-tag">LLM only</span>
+                </div>
+                <div class="ev-reply-line"><span>Q1</span> “Plans are usually non-refundable.”</div>
+                <div class="ev-reply-line"><span>Q2</span> “Check your account security tab.”</div>
+                <div class="ev-reply-line"><span>Q3</span> “Seat changes apply immediately.”</div>
+              </div>
+
+              <div class="ev-sys-box ev-sys-b">
+                <div class="ev-sys-head">
+                  <span class="ev-sys-name">
+                    <svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 3h7l4 4v10H4z"/><line x1="7" y1="10" x2="12" y2="10"/><line x1="7" y1="13" x2="11" y2="13"/></svg>
+                    System B · + Retrieval
+                  </span>
+                  <span class="ev-sys-tag ok">Docs + LLM</span>
+                </div>
+                <div class="ev-reply-line"><span>Q1</span> “Terms § 4.2 (14-day grace) via Portal.”</div>
+                <div class="ev-reply-line"><span>Q2</span> “Admin &gt; Security &gt; upload IdP XML.”</div>
+                <div class="ev-reply-line"><span>Q3</span> “Takes effect at next billing cycle.”</div>
+              </div>
+              <div class="ev-foot" style="margin-top:auto;">Only retrieval changes between A and B.</div>
+            </div>
+
+            <div class="ev-arrow">→</div>
+
+            <!-- STEP 3: LLM AS A JUDGE -->
+            <div class="ev-card" data-ev-step="3">
+              <div class="ev-card-head">
+                <div class="ev-icon ev-icon-green">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="3" x2="12" y2="21"/>
+                    <line x1="4" y1="7" x2="20" y2="7"/>
+                    <path d="M4 7l-2.5 6h5L4 7z"/>
+                    <path d="M20 7l-2.5 6h5L20 7z"/>
+                    <line x1="8" y1="21" x2="16" y2="21"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="ev-kicker" style="color:#2c7847;">03 · LLM-as-a-judge</div>
+                  <div class="ev-title">Rubric &amp; scores</div>
+                </div>
+              </div>
+
+              <div class="ev-sub-lbl">Inputs given to the judge LLM</div>
+              <div class="ev-inputs-row">
+                <span class="ev-in-pill">
+                  <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 2h7l3 3v9H3z"/></svg>
+                  Gold
+                </span>
+                <span class="ev-plus">+</span>
+                <span class="ev-in-pill">
+                  <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 3h12v8H6l-4 3z"/></svg>
+                  Reply
+                </span>
+                <span class="ev-plus">+</span>
+                <span class="ev-in-pill">
+                  <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.7"><line x1="3" y1="4" x2="13" y2="4"/><line x1="3" y1="8" x2="13" y2="8"/><line x1="3" y1="12" x2="10" y2="12"/></svg>
+                  Rubric
+                </span>
+              </div>
+
+              <div class="ev-rubric-mini">
+                <span class="ev-rb r0"><strong>0</strong> Wrong</span>
+                <span class="ev-rb r1"><strong>1</strong> Partial</span>
+                <span class="ev-rb r2"><strong>2</strong> Correct</span>
+              </div>
+
+              <table class="ev-score-tbl">
+                <thead>
+                  <tr><th>Item</th><th style="text-align:center;">Sys A</th><th style="text-align:center;">Sys B</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Q1 · Renewal refund</td><td class="sc sc0">0</td><td class="sc sc2">2</td></tr>
+                  <tr><td>Q2 · SAML SSO setup</td><td class="sc sc1">1</td><td class="sc sc2">2</td></tr>
+                  <tr><td>Q3 · Seat reduction</td><td class="sc sc0">0</td><td class="sc sc2">2</td></tr>
+                  <tr class="muted-row"><td>… 47 more items</td><td style="text-align:center;">…</td><td style="text-align:center;">…</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="ev-arrow">→</div>
+
+            <!-- STEP 4: MEANS & PAIRED T-TEST -->
+            <div class="ev-card" data-ev-step="4">
+              <div class="ev-card-head">
+                <div class="ev-icon ev-icon-amber">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="4" y1="20" x2="20" y2="20"/>
+                    <rect x="6" y="12" width="4" height="8" rx="1"/>
+                    <rect x="14" y="5" width="4" height="15" rx="1"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="ev-kicker" style="color:#8f6100;">04 · Mean &amp; test</div>
+                  <div class="ev-title">Compare averages</div>
+                </div>
+              </div>
+
+              <div class="ev-sub-lbl">Mean over 50 grades (0–2)</div>
+
+              <div class="ev-mean-block">
+                <div class="ev-mean-row">
+                  <div class="ev-mean-top"><span>Sys A (No retrieval)</span><strong>0.42</strong></div>
+                  <div class="ev-bar-track"><div class="ev-bar-fill a" style="width:21%;"></div></div>
+                </div>
+                <div class="ev-mean-row">
+                  <div class="ev-mean-top"><span>Sys B (+ Retrieval)</span><strong style="color:#2c7847;">1.58</strong></div>
+                  <div class="ev-bar-track"><div class="ev-bar-fill b" style="width:79%;"></div></div>
+                </div>
+              </div>
+
+              <div class="ev-ttest-box">
+                <div class="ev-ttest-head">
+                  <span>Paired t-test</span>
+                  <span class="pill pill-green" style="font-size:10.5px;padding:1px 6px;">+1.16</span>
+                </div>
+                <div class="ev-ttest-desc">At best, papers run one paired t-test comparing System A and System B across the 50 items.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom evaluation-limits takeaway bar -->
+          <div class="ev-limit-strip" id="ev-limit-strip">
+            <div class="ev-limit-tag">What this evaluation misses</div>
+            <div class="ev-limit-grid">
+              <div><strong>Single-knob focus:</strong> tests retrieval on only one model and prompt, assuming the gain generalises.</div>
+              <div><strong>No relative importance:</strong> cannot compare retrieval against reranking or model size.</div>
+              <div><strong>No interactions:</strong> misses when two components depend on each other to deliver quality.</div>
+              <div><strong>Unquantified variance:</strong> LLMs are stochastic, so repeated runs differ, yet single runs ignore this noise.</div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+
+
+      <!-- ================================================================
+           SLIDE 4: PART 2 — DRAWBACKS & WHY WE BUILT CAFE
+           ================================================================ -->
+      <section id="slide-thesis" data-section="02 · A Statistician's Approach">
+        <div class="slide-header">
+          <div class="slide-kicker">02 · A Statistician's Approach</div>
+          <h2 class="slide-title">Bridging AI evaluation and experimental statistics</h2>
+          <p class="slide-lead">Three observations motivate CAFE.</p>
+        </div>
+
+        <div class="slide-body">
+          <div class="thesis-list">
+            <div class="thesis-item t-red fragment fade-up">
+              <div class="thesis-num">01</div>
+              <div>
+                <div class="thesis-kicker">Current AI practice</div>
+                <div class="thesis-head">NLP evaluation remains focused on static benchmarking</div>
+                <p class="thesis-body">Most papers and teams compare one change at a time on a single leaderboard average, leaving stochastic run variance, component importance, and interactions unmeasured.</p>
+              </div>
+            </div>
+
+            <div class="thesis-item t-blue fragment fade-up">
+              <div class="thesis-num">02</div>
+              <div>
+                <div class="thesis-kicker">Untapped statistical foundation</div>
+                <div class="thesis-head">Statistics already offers methods tailored to multi-component systems</div>
+                <p class="thesis-body">Design of experiments (factorial designs) and mixed-effects models naturally fit compound AI systems. In the next slides, we unpack these ideas briefly without heavy maths.</p>
+              </div>
+            </div>
+
+            <div class="thesis-item t-amber fragment fade-up">
+              <div class="thesis-num">03</div>
+              <div>
+                <div class="thesis-kicker">Where CAFE enters</div>
+                <div class="thesis-head">No packaged evaluation platform brought these pieces together for compound AI</div>
+                <p class="thesis-body">CAFE combines experimental planning, repeated execution, automated judging, mixed-effects inference, and cost-quality trade-offs in one open-source platform.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+
+
+      <!-- ================================================================
+           SLIDE 5: SINGLE-SENTENCE BRIDGE TO A STATISTICIAN'S APPROACH
+           ================================================================ -->
+      <section id="slide-stat-mindset" data-section="02 · A Statistician's Approach">
+        <div class="slide-body">
+          <div class="cais-intro-card">
+            <div class="cais-intro-kicker">02 · A Statistician's Approach</div>
+            <div class="cais-intro-quote" style="margin-bottom:0;">So how would a statistician think about this whole evaluation problem?</div>
+          </div>
+        </div>
+
+      </section>
+
+
+
+      <!-- ================================================================
+           SLIDE 6: RUNNING EXAMPLE — INTRODUCING DENSE RETRIEVAL (RAG)
+           ================================================================ -->
+      <section id="slide-storyline" data-section="02 · A Statistician's Approach">
+        <div class="slide-header">
+          <div class="slide-kicker">02 · A Statistician's Approach</div>
+          <h2 class="slide-title">Example</h2>
+          <p class="slide-lead">We have a compound AI system using keyword search (BM25) and want to introduce dense retrieval, one form of RAG.</p>
+        </div>
+
+        <div class="slide-body">
+          <!-- Static CAIS pipeline spotlighting Retrieval under investigation -->
+          <div class="cais-diagram-wrap" style="padding:12px 18px 10px;margin-bottom:16px;">
+            <svg viewBox="0 0 1100 146" style="width:100%;height:136px;display:block;overflow:visible;">
+              <defs>
+                <marker id="ex-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#8f6100"/>
+                </marker>
+                <marker id="ex-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#e6a600"/>
+                </marker>
+              </defs>
+
+              <!-- User + ? investigation callout above Retrieval -->
+              <g>
+                <rect x="165" y="2" width="220" height="34" rx="17" fill="#fdf4d7" stroke="#e6a600" stroke-width="1.5"/>
+                <!-- Crisp User Silhouette + ? badge -->
+                <g transform="translate(182, 10)" fill="none" stroke="#8f6100" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="7" cy="5.5" r="3.2"/>
+                  <path d="M 1.5 15.5 C 1.5 12 4 10.5 7 10.5 C 10 10.5 12.5 12 12.5 15.5"/>
+                </g>
+                <circle cx="201" cy="12" r="6.5" fill="#e6a600"/>
+                <text x="201" y="15.2" fill="#1d1b18" font-family="IBM Plex Mono" font-size="9.5" font-weight="700" text-anchor="middle">?</text>
+                <text x="294" y="23" fill="#8f6100" font-family="IBM Plex Sans" font-size="12" font-weight="700" text-anchor="middle">Investigate dense retrieval</text>
+                <line x1="275" y1="36" x2="275" y2="57" stroke="#e6a600" stroke-width="1.6" stroke-dasharray="3 2.5" marker-end="url(#ex-arr-amber)"/>
+              </g>
+
+              <!-- Input node -->
+              <rect x="12" y="68" width="132" height="66" rx="6" fill="#faf6ec" stroke="#c4b8a1" stroke-width="1.4"/>
+              <text x="78" y="97" fill="#1d1b18" font-family="IBM Plex Sans" font-size="14" font-weight="600" text-anchor="middle">User</text>
+              <text x="78" y="116" fill="#6d6354" font-family="IBM Plex Sans" font-size="12.5" text-anchor="middle">question</text>
+
+              <!-- Arrows -->
+              <line x1="144" y1="101" x2="188" y2="101" stroke="#e6a600" stroke-width="2.1" marker-end="url(#ex-arr)"/>
+              <line x1="355" y1="101" x2="383" y2="101" stroke="#b9ad97" stroke-width="1.8" marker-end="url(#ex-arr)"/>
+              <line x1="550" y1="101" x2="578" y2="101" stroke="#b9ad97" stroke-width="1.8" marker-end="url(#ex-arr)"/>
+              <line x1="745" y1="101" x2="773" y2="101" stroke="#b9ad97" stroke-width="1.8" marker-end="url(#ex-arr)"/>
+              <line x1="940" y1="101" x2="968" y2="101" stroke="#b9ad97" stroke-width="1.8" marker-end="url(#ex-arr)"/>
+
+              <!-- Node 1: Retrieval (highlighted as focus) -->
+              <g>
+                <rect x="195" y="64" width="160" height="74" rx="6" fill="#fdf4d7" stroke="#e6a600" stroke-width="2.4"/>
+                <text x="275" y="92" fill="#8f6100" font-family="IBM Plex Mono" font-size="11" font-weight="600" text-anchor="middle">01 · RETRIEVAL</text>
+                <text x="275" y="117" fill="#1d1b18" font-family="IBM Plex Serif" font-size="17" font-weight="700" text-anchor="middle">Find passages</text>
+              </g>
+
+              <!-- Node 2: Reranking -->
+              <g>
+                <rect x="390" y="64" width="160" height="74" rx="6" fill="#ffffff" stroke="#c4b8a1" stroke-width="1.4"/>
+                <text x="470" y="92" fill="#2b648a" font-family="IBM Plex Mono" font-size="11" font-weight="600" text-anchor="middle">02 · RERANKING</text>
+                <text x="470" y="117" fill="#1d1b18" font-family="IBM Plex Serif" font-size="17" font-weight="700" text-anchor="middle">Filter &amp; order</text>
+              </g>
+
+              <!-- Node 3: Prompt -->
+              <g>
+                <rect x="585" y="64" width="160" height="74" rx="6" fill="#ffffff" stroke="#c4b8a1" stroke-width="1.4"/>
+                <text x="665" y="92" fill="#2c7847" font-family="IBM Plex Mono" font-size="11" font-weight="600" text-anchor="middle">03 · PROMPT</text>
+                <text x="665" y="117" fill="#1d1b18" font-family="IBM Plex Serif" font-size="17" font-weight="700" text-anchor="middle">Assemble context</text>
+              </g>
+
+              <!-- Node 4: Model -->
+              <g>
+                <rect x="780" y="64" width="160" height="74" rx="6" fill="#ffffff" stroke="#c4b8a1" stroke-width="1.4"/>
+                <text x="860" y="92" fill="#8f6100" font-family="IBM Plex Mono" font-size="11" font-weight="600" text-anchor="middle">04 · MODEL (LLM)</text>
+                <text x="860" y="117" fill="#1d1b18" font-family="IBM Plex Serif" font-size="17" font-weight="700" text-anchor="middle">Write answer</text>
+              </g>
+
+              <!-- Output node -->
+              <rect x="975" y="68" width="114" height="66" rx="6" fill="#faf6ec" stroke="#c4b8a1" stroke-width="1.4"/>
+              <text x="1032" y="97" fill="#1d1b18" font-family="IBM Plex Sans" font-size="14" font-weight="600" text-anchor="middle">Final</text>
+              <text x="1032" y="116" fill="#6d6354" font-family="IBM Plex Sans" font-size="12.5" text-anchor="middle">answer</text>
+            </svg>
+          </div>
+
+          <div class="story-q-grid" style="margin-bottom:0;">
+            <div class="story-q-card">
+              <div class="story-q-num">01</div>
+              <div>
+                <div class="story-q-head">Does dense retrieval pay off?</div>
+                <div class="story-q-desc">How large is its real quality gain across our pipeline?</div>
+              </div>
+            </div>
+
+            <div class="story-q-card">
+              <div class="story-q-num">02</div>
+              <div>
+                <div class="story-q-head">Which component matters most?</div>
+                <div class="story-q-desc">Should we focus engineering effort on retrieval, reranking, or model choice?</div>
+              </div>
+            </div>
+
+            <div class="story-q-card">
+              <div class="story-q-num">03</div>
+              <div>
+                <div class="story-q-head">Is better prompting already enough?</div>
+                <div class="story-q-desc">Do prompt refinements deliver measurable gains, or zero effect?</div>
+              </div>
+            </div>
+
+            <div class="story-q-card">
+              <div class="story-q-num">04</div>
+              <div>
+                <div class="story-q-head">Can we cut inference costs?</div>
+                <div class="story-q-desc">With strong retrieval, can a small, cheap model replace a large flagship LLM?</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+
+
+      <!-- ================================================================
+           SLIDE 7: REGRESSION TO DOE
+           ================================================================ -->
+      <section id="slide-reg-doe" data-section="02 · A Statistician's Approach">
+        <div class="slide-header">
+          <div class="slide-kicker">02 · A Statistician's Approach</div>
+          <h2 class="slide-title">From linear regression to design of experiments</h2>
+          <p class="slide-lead">Most courses teach the observational side of statistics. Experimental planning uses the same models on controlled data.</p>
+        </div>
+
+        <div class="slide-body">
+          <div class="reg-bridge">
+            <!-- Left: Familiar Observational Linear Regression + R output -->
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div class="card-label muted">
+                  <span>Observational study (familiar from university)</span>
+                  <span class="pill">R · lm()</span>
+                </div>
+                <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px;">
+                  <div class="font-serif" style="font-size:21px;font-weight:700;color:#1d1b18;">Linear regression</div>
+                  <span class="font-mono" style="font-size:12.8px;color:#383128;background:#faf6ec;border:1px solid #e2dacb;border-radius:4px;padding:3px 9px;">y = β₀ + β₁ x₁ + β₂ x₂ + ε</span>
+                </div>
+
+                <pre class="r-console"><span class="r-prompt">&gt;</span> <span class="r-fn">summary</span>(<span class="r-fn">lm</span>(sales ~ price + ad_spend, data = obs))
+
+<span class="r-head">Coefficients:</span>
+            <span class="r-col">Estimate  Std. Error  t value  Pr(&gt;|t|)</span>
+(Intercept)   124.50        8.12    15.33  &lt; 2e-16 <span class="r-star">***</span>
+price          -2.14        0.41    -5.22  4.1e-07 <span class="r-star">***</span>
+ad_spend        0.68        0.19     3.58  0.00043 <span class="r-star">***</span>
+---
+<span class="r-note">Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05</span></pre>
+              </div>
+
+              <ul class="bullets compact" style="margin-top:14px;">
+                <li>Analyses data that were <strong>already collected</strong> passively.</li>
+                <li>Correlated predictors (confounding) make cause and effect hard to separate.</li>
+              </ul>
+            </div>
+
+            <!-- Middle bridge arrow -->
+            <div class="reg-bridge-arrow">
+              <div class="reg-arrow-sym">→</div>
+              <div class="reg-arrow-lbl">Plan<br/>first</div>
+            </div>
+
+            <!-- Right: Experimental Planning / DoE -->
+            <div class="card-blue" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div class="card-label blue">
+                  <span>Experimental planning side</span>
+                  <span class="pill pill-blue">Fisher, 1935</span>
+                </div>
+                <div class="font-serif" style="font-size:21px;font-weight:700;color:#1d1b18;margin-bottom:10px;">Design of experiments (DoE)</div>
+                <div class="font-mono" style="font-size:13px;padding:8px 12px;background:#ffffff;border:1px solid #a8c5d9;border-radius:5px;color:#1e4966;margin-bottom:14px;">
+                  Design balanced runs first → separate effects cleanly
+                </div>
+
+                <ul class="bullets compact">
+                  <li><strong>Controlled inputs:</strong> choose factor combinations systematically before running tests.</li>
+                  <li><strong>No confounding:</strong> individual component effects and interactions separate cleanly in the model.</li>
+                  <li><strong>Proven across fields:</strong> standard in clinical trials, agriculture, and manufacturing.</li>
+                </ul>
+              </div>
+
+              <div class="card" style="margin-top:14px;padding:11px 14px;font-size:13.8px;line-height:1.42;color:#1d1b18;border-left:3.5px solid #e6a600;">
+                <strong>Why this fits compound AI:</strong> we do not have to accept observational logs. We control every pipeline component and can run a planned experiment.
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+
+
+      <!-- ================================================================
+           SLIDE 8: CANDIDATE CONFIGS (FACTORIAL SPACE)
+           ================================================================ -->
+      <section id="slide-compound" data-section="02 · A Statistician's Approach">
+        <div class="slide-header">
+          <div class="slide-kicker">02 · A Statistician's Approach</div>
+          <h2 class="slide-title">Building the factorial configuration space</h2>
+          <p class="slide-lead">Each swappable component is a <em>factor</em> with discrete <em>levels</em>. The full factorial is the product of all levels.</p>
+        </div>
+
+        <div class="slide-body">
+          <div class="pipeline-flow-wrap" id="pipe-flow-wrap">
+            <svg class="pipe-cross-svg" id="pipe-cross-svg" aria-hidden="true"></svg>
+            <div class="pipeline-flow" id="pipe-flow-grid">
+              <div class="pipe-io" id="pipe-io-box">
+                <div class="pipe-io-icon">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="8" y1="13" x2="16" y2="13"/>
+                    <line x1="8" y1="17" x2="13" y2="17"/>
+                  </svg>
+                </div>
+                <div class="pipe-io-title">Q&amp;A pairs</div>
+                <div class="pipe-io-sub">N = 50 items</div>
+              </div>
+
+              <div class="pipe-stage">
+                <div class="pipe-stage-head"><span>1. Retrieval</span><span class="text-muted">Factor A</span></div>
+                <div class="pipe-opt selected" data-stage="retrieve" data-val="BM25" data-short="BM25" data-default="true"><span>BM25</span><span class="chk">✓</span></div>
+                <div class="pipe-opt" data-stage="retrieve" data-val="Dense" data-short="Dense"><span>Dense</span><span class="chk"></span></div>
+              </div>
+
+              <div class="pipe-stage">
+                <div class="pipe-stage-head"><span>2. Reranker</span><span class="text-muted">Factor B</span></div>
+                <div class="pipe-opt selected" data-stage="rerank" data-val="None" data-short="None" data-default="true"><span>None</span><span class="chk">✓</span></div>
+                <div class="pipe-opt" data-stage="rerank" data-val="Cross-enc." data-short="Cross-enc."><span>Cross-enc.</span><span class="chk"></span></div>
+                <div class="pipe-opt" data-stage="rerank" data-val="LLM rerank" data-short="LLM rr."><span>LLM rerank</span><span class="chk"></span></div>
+              </div>
+
+              <div class="pipe-stage">
+                <div class="pipe-stage-head"><span>3. Prompt</span><span class="text-muted">Factor C</span></div>
+                <div class="pipe-opt selected" data-stage="prompt" data-val="Plain" data-short="Plain" data-default="true"><span>Plain</span><span class="chk">✓</span></div>
+                <div class="pipe-opt" data-stage="prompt" data-val="Stepwise" data-short="Stepwise"><span>Stepwise</span><span class="chk"></span></div>
+              </div>
+
+              <div class="pipe-stage">
+                <div class="pipe-stage-head"><span>4. Model</span><span class="text-muted">Factor D</span></div>
+                <div class="pipe-opt selected" data-stage="model" data-val="4B" data-short="4B" data-default="true"><span>Gemma 3 4B</span><span class="chk">✓</span></div>
+                <div class="pipe-opt" data-stage="model" data-val="20B" data-short="20B"><span>GPT-OSS 20B</span><span class="chk"></span></div>
+                <div class="pipe-opt" data-stage="model" data-val="120B" data-short="120B"><span>GPT-OSS 120B</span><span class="chk"></span></div>
+              </div>
+
+              <div class="pipe-judge" id="pipe-judge-box">
+                <div class="pipe-judge-icon">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="3" x2="12" y2="21"/>
+                    <line x1="4" y1="7" x2="20" y2="7"/>
+                    <path d="M4 7l-2.5 6h5L4 7z"/>
+                    <path d="M20 7l-2.5 6h5L20 7z"/>
+                    <line x1="8" y1="21" x2="16" y2="21"/>
+                  </svg>
+                </div>
+                <div class="pipe-judge-title">LLM Judge</div>
+                <div class="pipe-judge-scale">
+                  <span class="s0">0</span>
+                  <span class="s1">1</span>
+                  <span class="s2">2</span>
+                </div>
+                <div class="pipe-judge-sub">Correctness over<br/>all Q&amp;A pairs</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="combo-bottom-grid">
+            <div class="card-amber combo-summary-card">
+              <div class="combo-summary-top">
+                <div>
+                  <div class="card-label" style="margin-bottom:4px;">Candidate configurations</div>
+                  <div id="combo-math" class="font-mono" style="font-size:12px;color:#1d1b18;line-height:1.45;white-space:nowrap;"></div>
+                </div>
+                <div class="font-serif text-amber combo-total-num" id="combo-total">1</div>
+              </div>
+              <div id="combo-calls" class="font-mono text-muted" style="font-size:12px;margin-top:8px;"></div>
+              <div class="combo-summary-foot">Each left-to-right path across the four columns defines one candidate <strong>configuration</strong>.</div>
+            </div>
+
+            <div class="card combo-gen-card">
+              <div class="card-label" style="margin-bottom:8px;">
+                <span>Generated pipeline configurations</span>
+                <span style="display:inline-flex;align-items:center;gap:6px;">
+                  <span class="pill pill-green combo-delta-pill" id="combo-delta-pill" style="display:none;"></span>
+                  <span class="pill pill-amber" id="combo-count-pill">1 config</span>
+                </span>
+              </div>
+              <div class="combo-chips-wrap" id="combo-chips"></div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+
+
+      <!-- ================================================================
+           SLIDE 9: FROM COLLECTED SCORES TO VARIANCE ATTRIBUTION
+           ================================================================ -->
+      <section id="slide-eval-df" data-section="02 · A Statistician's Approach">
+        <div class="slide-header">
+          <div class="slide-kicker">02 · A Statistician's Approach</div>
+          <h2 class="slide-title">From experiment runs to variance attribution</h2>
+          <p class="slide-lead">Running every configuration across every question builds one structured table. Variance attribution explains why the scores differ.</p>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-2-left" style="gap:20px;align-items:stretch;">
+            <!-- Left: Concrete eval_df table fed into R -->
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div class="card-label">
+                  <span>Collected evaluation table (<code>eval_df</code>)</span>
+                  <span class="pill pill-amber">36 configs × 50 Qs × 2 runs</span>
+                </div>
+                <table class="data-table eval-df-tbl">
+                  <thead>
+                    <tr>
+                      <th>Question</th>
+                      <th>Run</th>
+                      <th>Retrieve</th>
+                      <th>Rerank</th>
+                      <th>Prompt</th>
+                      <th>Model</th>
+                      <th style="text-align:right;">Score (Y)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="hl"><td>Q1 · Renewal</td><td>1</td><td>BM25</td><td>None</td><td>Plain</td><td>4B</td><td class="sc-y y1">1</td></tr>
+                    <tr class="hl"><td>Q1 · Renewal</td><td>2</td><td>BM25</td><td>None</td><td>Plain</td><td>4B</td><td class="sc-y y0">0</td></tr>
+                    <tr><td>Q1 · Renewal</td><td>1</td><td>Dense</td><td>Cross-enc.</td><td>Plain</td><td>20B</td><td class="sc-y y2">2</td></tr>
+                    <tr><td>Q1 · Renewal</td><td>2</td><td>Dense</td><td>Cross-enc.</td><td>Plain</td><td>20B</td><td class="sc-y y2">2</td></tr>
+                    <tr><td>Q2 · SSO</td><td>1</td><td>Dense</td><td>Cross-enc.</td><td>Stepwise</td><td>20B</td><td class="sc-y y1">1</td></tr>
+                    <tr><td>Q3 · Seats</td><td>1</td><td>BM25</td><td>None</td><td>Plain</td><td>4B</td><td class="sc-y y1">1</td></tr>
+                    <tr class="muted-row"><td colspan="6" class="text-muted">… 3,594 more graded rows across all 36 configurations</td><td style="text-align:right;" class="text-muted">0 / 1 / 2</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="font-mono text-muted" style="font-size:11.5px;margin-top:10px;padding-top:8px;border-top:1px solid #e8e1d4;">
+                Highlighted rows 1 &amp; 2: same config and same question, different scores (1 vs. 0) from LLM stochasticity.
+              </div>
+            </div>
+
+            <!-- Right: Plain-English Variance Attribution visual -->
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div class="card-label green">What does variance attribution mean?</div>
+                <p style="font-size:14px;line-height:1.48;color:#383128;margin:0 0 10px;">
+                  Across all 3,600 rows, <strong>Score (Y)</strong> moves between 0, 1, and 2. Total variance splits into exact percentages by source:
+                </p>
+
+                <!-- Callout above small 1.5% interaction sliver -->
+                <div class="va-bar-callout">
+                  <span style="left:29.1%;">↓ 1.5% interactions</span>
+                </div>
+
+                <!-- Stacked 100% total variance bar (exact SS / SS_total from cafe-core) -->
+                <div class="va-bar-wrap">
+                  <div class="va-seg va-ret" style="width:19.2%;">19%</div>
+                  <div class="va-seg va-rr"  style="width:6.4%;">6%</div>
+                  <div class="va-seg va-mod" style="width:3.5%;"></div>
+                  <div class="va-seg va-int" style="width:1.4%;"></div>
+                  <div class="va-seg va-q"   style="width:22.7%;">23%</div>
+                  <div class="va-seg va-err" style="width:46.8%;">47%</div>
+                </div>
+
+                <div class="va-legend">
+                  <div><span class="va-dot va-ret"></span><span><strong>19% Retrieval</strong> · largest lever</span></div>
+                  <div><span class="va-dot va-q"></span><span><strong>23% Question</strong> · easy vs. hard</span></div>
+                  <div><span class="va-dot va-rr"></span><span><strong>6% Reranker</strong> · second lever</span></div>
+                  <div><span class="va-dot va-err"></span><span><strong>47% Noise</strong> · LLM run variance</span></div>
+                  <div><span class="va-dot va-mod"></span><span><strong>3.5% Model</strong> · 4B / 20B / 120B</span></div>
+                  <div><span class="va-dot va-int"></span><span><strong>1.5% Interactions</strong> · ret × mod</span></div>
+                </div>
+              </div>
+
+              <div class="card-amber" style="padding:10px 13px;font-size:13.3px;line-height:1.42;color:#1d1b18;margin-top:10px;">
+                <strong>In plain words:</strong> a larger share means changing that component moves quality more. Prompt phrasing accounts for 0.01% (effectively zero).
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+
+
+      <!-- ================================================================
+           SLIDE 10: FIVE TERMS FROM EXPERIMENTAL DESIGN
+           ================================================================ -->
+      <section id="slide-five-terms" data-section="02 · A Statistician's Approach">
+        <div class="slide-header">
+          <div class="slide-kicker">02 · A Statistician's Approach</div>
+          <h2 class="slide-title">Five terms from experimental design</h2>
+          <p class="slide-lead">How the R model fitted to <code>eval_df</code> maps onto five plain concepts.</p>
+        </div>
+
+        <div class="slide-body">
+          <!-- Actual R model on top -->
+          <div class="r-model-banner">
+            <span class="pill">R · clmm()</span>
+            <code>clmm(verdict ~ (retrieve + rerank + prompt + model)^2 + (1 | question), data = eval_df)</code>
+          </div>
+
+          <!-- Simplified plain-English clickable formula below -->
+          <div class="formula-bar" style="font-size:15.5px;padding:12px 16px;margin-bottom:16px;">
+            <span class="f-token t-resp" data-vkey="resp">Score (Y)</span>
+            <span class="text-muted">=</span>
+            <span class="text-muted">Baseline</span>
+            <span class="text-muted">+</span>
+            <span class="f-token t-factor active" data-vkey="factor">Retrieval + Reranker + Prompt + Model</span>
+            <span class="text-muted">+</span>
+            <span class="f-token t-inter" data-vkey="inter">Interactions</span>
+            <span class="text-muted">+</span>
+            <span class="f-token t-block" data-vkey="block">Question (u_q)</span>
+            <span class="text-muted">+</span>
+            <span class="f-token t-noise" data-vkey="noise">Error (ε)</span>
+          </div>
+
+          <div class="grid-5" style="margin-bottom:16px;">
+            <div class="vocab-card active" data-vkey="factor">
+              <div class="vocab-term">Factor &amp; levels</div>
+              <div class="vocab-plain">All four choices you vary and their options.</div>
+              <div class="vocab-ex">retrieve, rerank, prompt, model</div>
+            </div>
+            <div class="vocab-card" data-vkey="inter">
+              <div class="vocab-term text-blue">Interaction</div>
+              <div class="vocab-plain">One factor's effect depends on another.</div>
+              <div class="vocab-ex">Retrieval × model size</div>
+            </div>
+            <div class="vocab-card" data-vkey="block">
+              <div class="vocab-term text-green">Block</div>
+              <div class="vocab-plain">Shared test item across all configs.</div>
+              <div class="vocab-ex">Same 50 questions for every config</div>
+            </div>
+            <div class="vocab-card" data-vkey="resp">
+              <div class="vocab-term">Response</div>
+              <div class="vocab-plain">Measured quality on a shared rubric.</div>
+              <div class="vocab-ex">0 wrong, 1 partial, 2 correct</div>
+            </div>
+            <div class="vocab-card" data-vkey="noise">
+              <div class="vocab-term text-red">Replicate</div>
+              <div class="vocab-plain">Repeated runs to measure LLM noise.</div>
+              <div class="vocab-ex">Same config run 2 times per item</div>
+            </div>
+          </div>
+
+          <div class="card-soft" id="vocab-live-note" style="font-size:15px;color:#1d1b18;"></div>
+        </div>
+
+      </section>
+
+      <!-- ================================================================
+           SLIDE 11: STATISTICAL OUTPUT (EXACT CAFE-CORE OUTPUT)
+           ================================================================ -->
+      <section data-section="02 · A Statistician's Approach">
+        <div class="slide-header" style="margin-bottom:14px;">
+          <div class="slide-kicker">02 · A Statistician's Approach</div>
+          <h2 class="slide-title">What this analysis gives you: statistical output</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-4" style="margin-bottom:14px;">
+            <div class="card-soft" style="padding:10px 14px;">
+              <div class="font-mono text-muted" style="font-size:11px;">Overall mean</div>
+              <div class="font-serif" style="font-size:24px;font-weight:700;">1.31 <span class="text-muted" style="font-size:14px;">/ 2.0</span></div>
+            </div>
+            <div class="card-soft" style="padding:10px 14px;">
+              <div class="font-mono text-muted" style="font-size:11px;">Full factorial</div>
+              <div class="font-serif" style="font-size:24px;font-weight:700;">36 <span class="text-muted" style="font-size:14px;">configs</span></div>
+            </div>
+            <div class="card-green" style="padding:10px 14px;">
+              <div class="font-mono text-green" style="font-size:11px;">Highest config</div>
+              <div class="font-serif text-green" style="font-size:16.5px;font-weight:700;padding-top:5px;">Dense + LLM rerank + 120B (1.89)</div>
+            </div>
+            <div class="card-soft" style="padding:10px 14px;">
+              <div class="font-mono text-muted" style="font-size:11px;">Prompt phrasing</div>
+              <div class="font-serif" style="font-size:20px;font-weight:700;padding-top:3px;">p = 0.37 (null)</div>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+            <div class="btn-row">
+              <button class="btn btn-accent active" data-dash-tab="attribution">1. Variance attribution</button>
+              <button class="btn btn-blue" data-dash-tab="interaction">2. Mean per config</button>
+              <button class="btn btn-green" data-dash-tab="effects">3. Effect sizes &amp; CLMM</button>
+            </div>
+            <span class="font-mono text-muted" style="font-size:11.5px;">2 × 3 × 2 × 3 factorial · 50 questions × 2 runs · 0–2 rubric</span>
+          </div>
+
+          <!-- TAB 1: Variance Attribution -->
+          <div class="card" data-dash-pane="attribution" style="min-height:290px;">
+            <div class="card-label">
+              <span>Type-II ANOVA (blocked by question · n = 3,600)</span>
+              <span class="pill pill-green">Retrieval is the primary driver (partial η² = 0.291)</span>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Factor / term</th>
+                  <th>Levels tested</th>
+                  <th>F</th>
+                  <th>p-value</th>
+                  <th>Partial η²</th>
+                  <th>Within-Q effect</th>
+                  <th>Result</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="hl">
+                  <td class="txt"><strong>retrieve</strong></td>
+                  <td class="font-mono text-muted" style="font-size:11.5px;">BM25 · Dense</td>
+                  <td>1448.9</td>
+                  <td>&lt; 0.001</td>
+                  <td>0.291</td>
+                  <td><span class="bar-track"><span class="bar-fill green" style="width:92%;"></span></span>29%</td>
+                  <td class="txt text-green">Primary driver</td>
+                </tr>
+                <tr>
+                  <td class="txt"><strong>rerank</strong></td>
+                  <td class="font-mono text-muted" style="font-size:11.5px;">None · Cross-enc. · LLM rerank</td>
+                  <td>242.5</td>
+                  <td>&lt; 0.001</td>
+                  <td>0.121</td>
+                  <td><span class="bar-track"><span class="bar-fill green" style="width:42%;opacity:0.78;"></span></span>12%</td>
+                  <td class="txt text-green">Strong boost</td>
+                </tr>
+                <tr>
+                  <td class="txt"><strong>model</strong></td>
+                  <td class="font-mono text-muted" style="font-size:11.5px;">4B · 20B · 120B</td>
+                  <td>129.9</td>
+                  <td>&lt; 0.001</td>
+                  <td>0.069</td>
+                  <td><span class="bar-track"><span class="bar-fill" style="width:24%;"></span></span>7%</td>
+                  <td class="txt text-amber">Moderate effect</td>
+                </tr>
+                <tr>
+                  <td class="txt"><strong>retrieve × model</strong></td>
+                  <td class="font-mono text-muted" style="font-size:11.5px;">2-way interaction</td>
+                  <td>38.1</td>
+                  <td>&lt; 0.001</td>
+                  <td>0.021</td>
+                  <td><span class="bar-track"><span class="bar-fill blue" style="width:10%;"></span></span>2%</td>
+                  <td class="txt text-blue">Interaction</td>
+                </tr>
+                <tr>
+                  <td class="txt text-muted">prompt</td>
+                  <td class="font-mono text-muted" style="font-size:11.5px;">Plain · Stepwise</td>
+                  <td class="text-muted">0.81</td>
+                  <td class="text-muted">0.370</td>
+                  <td class="text-muted">0.000</td>
+                  <td><span class="bar-track"><span class="bar-fill muted" style="width:2%;"></span></span>0%</td>
+                  <td class="txt text-muted">Non-significant</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="font-mono text-muted" style="font-size:10.8px;margin-top:8px;">
+              Partial η² = SS_term / (SS_term + SS_residual): each term's share of within-question variance (values do not sum to 100%).
+            </div>
+          </div>
+
+          <!-- TAB 2: Mean per Config + Factor Marginals -->
+          <div class="card" data-dash-pane="interaction" style="display:none;min-height:290px;">
+            <div class="grid-2-left" style="gap:22px;align-items:start;">
+              <div>
+                <div class="card-label blue">Mean score per configuration (selected rows of 18, averaged over prompt)</div>
+                <table class="data-table" style="font-size:12.2px;">
+                  <thead>
+                    <tr><th style="padding:5px 7px;">Rank</th><th style="padding:5px 7px;">Retrieve</th><th style="padding:5px 7px;">Rerank</th><th style="padding:5px 7px;">Model</th><th style="text-align:right;padding:5px 7px;">Mean</th><th style="text-align:right;padding:5px 7px;">95% CI</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="font-mono" style="padding:5px 7px;">#1</td><td class="txt" style="padding:5px 7px;">Dense</td><td class="txt" style="padding:5px 7px;">LLM rerank</td><td class="font-mono" style="padding:5px 7px;">120B</td><td style="text-align:right;font-weight:700;color:#2c7847;padding:5px 7px;">1.89</td><td class="font-mono text-muted" style="text-align:right;padding:5px 7px;">[1.84, 1.94]</td></tr>
+                    <tr><td class="font-mono" style="padding:5px 7px;">#2</td><td class="txt" style="padding:5px 7px;">Dense</td><td class="txt" style="padding:5px 7px;">LLM rerank</td><td class="font-mono" style="padding:5px 7px;">20B</td><td style="text-align:right;font-weight:700;color:#2c7847;padding:5px 7px;">1.84</td><td class="font-mono text-muted" style="text-align:right;padding:5px 7px;">[1.78, 1.90]</td></tr>
+                    <tr class="hl"><td class="font-mono" style="padding:5px 7px;">#3</td><td class="txt" style="padding:5px 7px;"><strong>Dense</strong></td><td class="txt" style="padding:5px 7px;"><strong>Cross-enc.</strong></td><td class="font-mono" style="padding:5px 7px;"><strong>20B</strong></td><td style="text-align:right;font-weight:700;color:#8f6100;padding:5px 7px;">1.81</td><td class="font-mono" style="text-align:right;padding:5px 7px;">[1.74, 1.88]</td></tr>
+                    <tr><td class="font-mono" style="padding:5px 7px;">#5</td><td class="txt" style="padding:5px 7px;">Dense</td><td class="txt" style="padding:5px 7px;">Cross-enc.</td><td class="font-mono" style="padding:5px 7px;">4B</td><td style="text-align:right;font-weight:700;padding:5px 7px;">1.72</td><td class="font-mono text-muted" style="text-align:right;padding:5px 7px;">[1.64, 1.80]</td></tr>
+                    <tr><td class="font-mono" style="padding:5px 7px;">#11</td><td class="txt" style="padding:5px 7px;">Dense</td><td class="txt" style="padding:5px 7px;">None</td><td class="font-mono" style="padding:5px 7px;">4B</td><td style="text-align:right;padding:5px 7px;">1.29</td><td class="font-mono text-muted" style="text-align:right;padding:5px 7px;">[1.18, 1.40]</td></tr>
+                    <tr><td class="font-mono text-muted" style="padding:5px 7px;">#18</td><td class="txt text-muted" style="padding:5px 7px;">BM25</td><td class="txt text-muted" style="padding:5px 7px;">None</td><td class="font-mono text-muted" style="padding:5px 7px;">4B</td><td style="text-align:right;color:#a64238;font-weight:700;padding:5px 7px;">0.36</td><td class="font-mono text-muted" style="text-align:right;padding:5px 7px;">[0.27, 0.45]</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="card-soft" style="padding:11px 14px;">
+                <div class="card-label" style="margin-bottom:5px;">Factor marginal means (each averages to 1.31)</div>
+                <div class="font-mono text-amber" style="font-size:10px;margin:2px 0 3px;">retrieve</div>
+                <div class="mm-bar-row compact-mm"><span>Dense</span><div class="mm-track"><div class="mm-fill" style="width:83.5%;"></div></div><strong>1.67</strong></div>
+                <div class="mm-bar-row compact-mm" style="margin-bottom:6px;"><span>BM25</span><div class="mm-track"><div class="mm-fill" style="width:47%;opacity:0.55;"></div></div><strong>0.94</strong></div>
+
+                <div class="font-mono text-green" style="font-size:10px;margin:3px 0;">rerank</div>
+                <div class="mm-bar-row compact-mm"><span>LLM rerank</span><div class="mm-track"><div class="mm-fill" style="width:74.5%;background:#2c7847;"></div></div><strong>1.49</strong></div>
+                <div class="mm-bar-row compact-mm"><span>Cross-enc.</span><div class="mm-track"><div class="mm-fill" style="width:71%;background:#2c7847;opacity:0.82;"></div></div><strong>1.42</strong></div>
+                <div class="mm-bar-row compact-mm" style="margin-bottom:6px;"><span>None</span><div class="mm-track"><div class="mm-fill" style="width:50.5%;background:#2c7847;opacity:0.48;"></div></div><strong>1.01</strong></div>
+
+                <div class="font-mono text-blue" style="font-size:10px;margin:3px 0;">model</div>
+                <div class="mm-bar-row compact-mm"><span>120B</span><div class="mm-track"><div class="mm-fill" style="width:73%;background:#2b648a;"></div></div><strong>1.46</strong></div>
+                <div class="mm-bar-row compact-mm"><span>20B</span><div class="mm-track"><div class="mm-fill" style="width:68%;background:#2b648a;opacity:0.82;"></div></div><strong>1.36</strong></div>
+                <div class="mm-bar-row compact-mm" style="margin-bottom:4px;"><span>4B</span><div class="mm-track"><div class="mm-fill" style="width:54.5%;background:#2b648a;opacity:0.52;"></div></div><strong>1.09</strong></div>
+                <div class="font-mono text-muted" style="font-size:10.5px;padding-top:4px;border-top:1px solid #e2dacb;">prompt: Stepwise 1.31 · Plain 1.30 (p = 0.37, null)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: Effect Sizes (with plain explanation) & CLMM -->
+          <div class="card" data-dash-pane="effects" style="display:none;min-height:290px;">
+            <div class="grid-2" style="gap:20px;align-items:start;">
+              <div>
+                <div class="card-label" style="margin-bottom:4px;">Pairwise effect sizes (Cohen's d, 95% CI)</div>
+                <div style="font-size:12px;color:#6d6354;background:#faf6ec;border:1px solid #e2dacb;border-radius:4px;padding:6px 9px;margin-bottom:8px;line-height:1.38;">
+                  <strong style="color:#1d1b18;">Reading Cohen's d:</strong> 0.2 small, 0.5 medium, ≥ 0.8 large. Here <strong>d = +0.98</strong> means a Dense answer beats a BM25 answer roughly <strong>3 out of 4 times</strong>.
+                </div>
+                <svg viewBox="0 0 540 206" style="width:100%;height:198px;">
+                  <line x1="215" y1="8" x2="215" y2="188" stroke="#c4b8a1" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <text x="215" y="202" fill="#6d6354" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">d = 0 (no effect)</text>
+
+                  <text x="4" y="28" fill="#1d1b18" font-family="IBM Plex Mono" font-size="11.5">Dense vs BM25</text>
+                  <line x1="365" y1="24" x2="387" y2="24" stroke="#2c7847" stroke-width="2.8"/>
+                  <circle cx="377" cy="24" r="5" fill="#2c7847"/>
+                  <text x="396" y="28" fill="#2c7847" font-family="IBM Plex Mono" font-size="11.5" font-weight="600">+0.98 (large)</text>
+
+                  <text x="4" y="58" fill="#1d1b18" font-family="IBM Plex Mono" font-size="11.5">LLM rerank vs None</text>
+                  <line x1="299" y1="54" x2="327" y2="54" stroke="#2c7847" stroke-width="2.8"/>
+                  <circle cx="314" cy="54" r="5" fill="#2c7847"/>
+                  <text x="336" y="58" fill="#2c7847" font-family="IBM Plex Mono" font-size="11.5" font-weight="600">+0.60</text>
+
+                  <text x="4" y="88" fill="#1d1b18" font-family="IBM Plex Mono" font-size="11.5">Cross-enc. vs None</text>
+                  <line x1="283" y1="84" x2="309" y2="84" stroke="#8f6100" stroke-width="2.8"/>
+                  <circle cx="296" cy="84" r="5" fill="#e6a600"/>
+                  <text x="318" y="88" fill="#8f6100" font-family="IBM Plex Mono" font-size="11.5" font-weight="600">+0.49</text>
+
+                  <text x="4" y="118" fill="#1d1b18" font-family="IBM Plex Mono" font-size="11.5">120B vs 4B</text>
+                  <line x1="274" y1="114" x2="302" y2="114" stroke="#2b648a" stroke-width="2.8"/>
+                  <circle cx="288" cy="114" r="5" fill="#2b648a"/>
+                  <text x="310" y="118" fill="#2b648a" font-family="IBM Plex Mono" font-size="11.5" font-weight="600">+0.44</text>
+
+                  <text x="4" y="148" fill="#1d1b18" font-family="IBM Plex Mono" font-size="11.5">20B vs 4B</text>
+                  <line x1="255" y1="144" x2="281" y2="144" stroke="#2b648a" stroke-width="2.8"/>
+                  <circle cx="268" cy="144" r="5" fill="#2b648a"/>
+                  <text x="289" y="148" fill="#2b648a" font-family="IBM Plex Mono" font-size="11.5" font-weight="600">+0.32</text>
+
+                  <text x="4" y="178" fill="#a64238" font-family="IBM Plex Mono" font-size="11.5">Stepwise vs Plain</text>
+                  <line x1="208" y1="174" x2="230" y2="174" stroke="#a64238" stroke-width="2.8"/>
+                  <circle cx="218" cy="174" r="5" fill="#a64238"/>
+                  <text x="238" y="178" fill="#a64238" font-family="IBM Plex Mono" font-size="11.5">+0.02 [−0.04, 0.09]</text>
+                </svg>
+              </div>
+
+              <div>
+                <div class="card-label blue">Ordinal CLMM (ref: BM25 + None + Plain + 4B)</div>
+                <table class="data-table" style="font-size:12px;">
+                  <thead><tr><th>Term</th><th>Log-odds</th><th>Odds ratio</th><th>p</th></tr></thead>
+                  <tbody>
+                    <tr><td class="txt">retrieve = Dense</td><td class="text-green">+3.30</td><td>27.1×</td><td>&lt; 0.001</td></tr>
+                    <tr><td class="txt">rerank = Cross-enc.</td><td class="text-green">+1.51</td><td>4.52×</td><td>&lt; 0.001</td></tr>
+                    <tr><td class="txt">rerank = LLM rerank</td><td class="text-green">+1.66</td><td>5.25×</td><td>&lt; 0.001</td></tr>
+                    <tr><td class="txt">model = 120B</td><td class="text-blue">+1.75</td><td>5.77×</td><td>&lt; 0.001</td></tr>
+                    <tr><td class="txt">Dense × 120B (inter.)</td><td class="text-red">−0.93</td><td>0.39×</td><td>&lt; 0.001</td></tr>
+                    <tr><td class="txt text-muted">prompt = Stepwise</td><td class="text-muted">+0.26</td><td class="text-muted">1.29×</td><td class="text-muted">0.197</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================================================================
+           SLIDE 12: WHY ORDINAL SCORES NEED CLMM (EXACT R THRESHOLDS)
+           ================================================================ -->
+      <section data-section="02 · A Statistician's Approach">
+        <div class="slide-header">
+          <div class="slide-kicker">02 · A Statistician's Approach</div>
+          <h2 class="slide-title">Modelling ordinal rubric grades (0, 1, 2): CLMM</h2>
+          <p class="slide-lead">Ordinal rubric scores are ordered categories rather than equal ruler units. A Cumulative Link Mixed Model matches that ordinal scale.</p>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-2-right" style="align-items:stretch;">
+            <div class="card-amber" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div class="card-label">Why not simple linear regression?</div>
+                <div class="font-serif" style="font-size:20px;font-weight:700;color:#1d1b18;margin-bottom:10px;">Cumulative Link Mixed Model (CLMM)</div>
+                <ul class="bullets compact" style="gap:10px;">
+                  <li><strong>Unequal steps:</strong> the gap from <em>wrong (0)</em> to <em>partial (1)</em> is rarely the same size as <em>partial (1)</em> to <em>correct (2)</em>.</li>
+                  <li><strong>Latent quality curve:</strong> CLMM models an underlying continuous quality axis split into 0, 1, and 2 by estimated thresholds θ₁ and θ₂.</li>
+                  <li><strong>Shifting the curve:</strong> a positive coefficient β shifts the distribution right, raising the probability of higher grades.</li>
+                  <li><strong>Plain-English reading:</strong> exponentiating β gives the <strong>odds ratio</strong>, multiplying the odds of reaching a higher grade (shown directly as P(Score = 2) on the right).</li>
+                </ul>
+              </div>
+              <div class="font-mono" style="font-size:12px;color:#383128;background:#ffffff;border:1px solid #e3c675;border-radius:4px;padding:9px 11px;margin-top:12px;">
+                logit P(Y ≤ k) = θ_k − (z_cᵀ β + u_q)
+              </div>
+            </div>
+
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+                <div class="card-label" style="margin:0;">Latent curve (ref: BM25 + None + 4B)</div>
+                <div class="btn-row" style="gap:5px;">
+                  <button class="btn" data-clmm-eta="0" style="padding:4px 7px;font-size:11px;">Baseline (0)</button>
+                  <button class="btn" data-clmm-eta="1.51" style="padding:4px 7px;font-size:11px;">+Cross (+1.51)</button>
+                  <button class="btn" data-clmm-eta="3.30" style="padding:4px 7px;font-size:11px;">Dense (+3.30)</button>
+                  <button class="btn btn-green active" data-clmm-eta="4.81" style="padding:4px 7px;font-size:11px;">Dense+CE (+4.81)</button>
+                </div>
+              </div>
+
+              <svg id="clmm-svg" viewBox="0 0 600 242" style="width:100%;height:215px;"></svg>
+
+              <div>
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+                  <span class="font-mono" style="font-size:12px;white-space:nowrap;">β = <strong id="clmm-eta-val" class="text-amber">+4.81</strong></span>
+                  <input type="range" class="cafe-slider" id="clmm-eta-slider" min="-0.5" max="6.0" step="0.05" value="4.81" />
+                  <span class="font-mono text-green" style="font-size:12px;white-space:nowrap;">Odds ratio vs baseline: <strong id="clmm-or">122.7×</strong></span>
+                </div>
+                <div class="grid-3" style="gap:10px;">
+                  <div class="card-red" style="padding:8px 10px;text-align:center;">
+                    <div class="font-mono text-red" style="font-size:10.5px;">P(Score = 0)</div>
+                    <div id="clmm-p0" class="font-serif text-red" style="font-size:21px;font-weight:700;">4%</div>
+                  </div>
+                  <div class="card-amber" style="padding:8px 10px;text-align:center;">
+                    <div class="font-mono text-amber" style="font-size:10.5px;">P(Score = 1)</div>
+                    <div id="clmm-p1" class="font-serif text-amber" style="font-size:21px;font-weight:700;">16%</div>
+                  </div>
+                  <div class="card-green" style="padding:8px 10px;text-align:center;">
+                    <div class="font-mono text-green" style="font-size:10.5px;">P(Score = 2)</div>
+                    <div id="clmm-p2" class="font-serif text-green" style="font-size:21px;font-weight:700;">80%</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================================================================
+           SLIDE 13: MIXED-EFFECTS MODELS (EXACT 50 Q MEANS + HONEST ICCS)
+           ================================================================ -->
+      <section data-section="02 · A Statistician's Approach">
+        <div class="slide-header">
+          <div class="slide-kicker">02 · A Statistician's Approach</div>
+          <h2 class="slide-title">Accounting for question difficulty: mixed-effects models</h2>
+          <p class="slide-lead">Observed mean scores across 50 support test questions (sorted hardest to easiest) show why + (1 | question) matters.</p>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-2-left" style="align-items:stretch;">
+            <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                <span class="font-mono text-muted" style="font-size:11px;">50 questions (hardest → easiest)</span>
+                <span class="pill pill-blue" id="mm-hover-pill" style="font-size:11.5px;">Mean across 50 Qs: 1.31 / 2.00</span>
+              </div>
+
+              <!-- Chart with explicit labeled Y-axis (title + 0.0 .. 2.0 ticks) -->
+              <div class="q-chart-frame">
+                <div class="q-yaxis-title">Mean score</div>
+                <div class="q-yaxis">
+                  <span>2.0</span>
+                  <span>1.5</span>
+                  <span>1.0</span>
+                  <span>0.5</span>
+                  <span>0.0</span>
+                </div>
+                <div class="q-bars-wrap" id="mm-qbars"></div>
+              </div>
+
+              <div>
+                <div class="font-mono text-muted" style="font-size:11px;margin-bottom:5px;">Partition of total score variance (exact SS%)</div>
+                <div class="var-stack" id="mm-var-stack"></div>
+              </div>
+              <div id="mm-stats-readout"></div>
+            </div>
+
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div class="card-label blue">Fixed vs. random effects</div>
+                <ul class="bullets compact" style="margin-bottom:14px;">
+                  <li><strong>Fixed effects (β):</strong> the four design choices we control (retrieve, rerank, prompt, model).</li>
+                  <li><strong>Random intercept (u_q):</strong> each question has its own baseline difficulty, modelled as u_q ~ N(0, σ²).</li>
+                  <li><strong>Effect of blocking:</strong> compares configurations within the same question, just like a paired test.</li>
+                  <li><strong>Result:</strong> 23% of total score variance comes from question difficulty (ICC = 0.31 on raw scores, 0.46 on the ordinal latent scale).</li>
+                </ul>
+              </div>
+              <div class="font-mono" style="font-size:11.2px;padding:10px 11px;background:#faf6ec;border:1px solid #e2dacb;border-radius:4px;white-space:nowrap;">
+                verdict ~ <span class="text-amber">(retrieve + rerank + prompt + model)^2</span> + <span class="text-blue">(1 | question)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================================================================
+           SLIDE 14: MAIN EFFECTS AND INTERACTIONS (PURE RETRIEVE x MODEL)
+           ================================================================ -->
+      <section data-section="02 · A Statistician's Approach">
+        <div class="slide-header">
+          <div class="slide-kicker">02 · A Statistician's Approach</div>
+          <h2 class="slide-title">Main effects and interactions</h2>
+          <p class="slide-lead">Converging lines reveal a substitution interaction: strong retrieval compensates for a smaller, cheaper model.</p>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-2-left" style="align-items:stretch;">
+            <div class="card" style="padding:14px 16px;display:flex;flex-direction:column;justify-content:center;">
+              <div class="card-label" style="margin-bottom:4px;">
+                <span>Mean score (0–2) · retrieve × model (marginal over rerank &amp; prompt)</span>
+                <span class="pill pill-green">p &lt; 0.001</span>
+              </div>
+              <svg id="inter-regime-svg" viewBox="0 0 610 330" style="width:100%;height:335px;"></svg>
+            </div>
+
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div id="inter-regime-title" class="font-serif" style="font-size:20px;font-weight:700;margin-bottom:14px;line-height:1.3;"></div>
+                <ul class="bullets compact" id="inter-regime-list"></ul>
+              </div>
+              <div class="card-amber" id="inter-regime-note" style="font-size:14.5px;color:#1d1b18;padding:12px 15px;"></div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================================================================
+           SLIDE 15: COST, LATENCY & ENERGY PARETO FRONTIER (+ TIE BAND)
+           ================================================================ -->
+      <section data-section="02 · A Statistician's Approach">
+        <div class="slide-header">
+          <div class="slide-kicker">02 · A Statistician's Approach</div>
+          <h2 class="slide-title">Quality, cost, latency, and energy: the Pareto front</h2>
+          <p class="slide-lead">All 18 retrieval × reranker × model setups across quality, dollar cost, latency, and energy per 1,000 answers.</p>
+        </div>
+
+        <div class="slide-body">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:10px;">
+            <div class="btn-row">
+              <button class="btn btn-green active" id="btn-pareto-cost">Cost ($ / 1k)</button>
+              <button class="btn btn-blue" id="btn-pareto-lat">Latency (s)</button>
+              <button class="btn btn-accent" id="btn-pareto-energy">Energy (Wh / 1k)</button>
+              <button class="btn" id="btn-pareto-tie" style="margin-left:6px;border-style:dashed;">95% CI tie band</button>
+            </div>
+            <div class="font-mono" style="font-size:11.5px;display:flex;gap:12px;">
+              <span style="color:#2c7847;font-weight:600;">● Pareto-optimal (6)</span>
+              <span style="color:#8f6100;font-weight:600;">● Selected</span>
+              <span style="color:#8a8072;">● Dominated</span>
+            </div>
+          </div>
+
+          <div class="grid-2-left" style="align-items:stretch;">
+            <div class="card" style="padding:10px 12px;display:flex;align-items:center;justify-content:center;">
+              <svg id="pareto-svg" viewBox="0 0 670 350" style="width:100%;height:345px;"></svg>
+            </div>
+
+            <div class="card" id="pareto-detail" style="display:flex;flex-direction:column;justify-content:center;"></div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================================================================
+           SLIDE 16: HUMAN VERIFICATION OF THE LLM JUDGE (BACKUP / SKIP)
+           ================================================================ -->
+      <section id="slide-judge-verify" data-section="02 · A Statistician's Approach">
+        <div class="slide-header">
+          <div class="slide-kicker">02 · A Statistician's Approach</div>
+          <h2 class="slide-title">Humans still need to verify the LLM judge</h2>
+          <p class="slide-lead">Automated judging scales to thousands of answers, so domain experts should blind-rate a small sample on the same rubric.</p>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-2-left" style="gap:20px;align-items:stretch;">
+            <!-- Left: Blind human audit sample + 3x3 Agreement Matrix -->
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div class="hv-steps">
+                  <span class="hv-step"><strong>1.</strong> Sample answers</span>
+                  <span class="hv-arrow">→</span>
+                  <span class="hv-step"><strong>2.</strong> Humans rate blind</span>
+                  <span class="hv-arrow">→</span>
+                  <span class="hv-step"><strong>3.</strong> Compute α</span>
+                </div>
+
+                <div class="card-label" style="margin-bottom:5px;">
+                  <span>Blind audit sample (same 0 / 1 / 2 rubric)</span>
+                  <span class="pill">n = 61 answers</span>
+                </div>
+
+                <table class="data-table eval-df-tbl" style="margin-bottom:10px;">
+                  <thead>
+                    <tr>
+                      <th>Question</th>
+                      <th>Config</th>
+                      <th style="text-align:center;">LLM</th>
+                      <th style="text-align:center;">Human A</th>
+                      <th style="text-align:center;">Human B</th>
+                      <th style="text-align:right;">Check</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Q1 · Renewal</td><td>Dense + 20B</td><td class="sc-c y2">2</td><td class="sc-c y2">2</td><td class="sc-c y2">2</td><td class="txt text-green" style="text-align:right;font-weight:600;">Match</td></tr>
+                    <tr><td>Q1 · Renewal</td><td>BM25 + 4B</td><td class="sc-c y0">0</td><td class="sc-c y0">0</td><td class="sc-c y0">0</td><td class="txt text-green" style="text-align:right;font-weight:600;">Match</td></tr>
+                    <tr class="hl"><td>Q8 · SSO</td><td>BM25 + 20B</td><td class="sc-c y1">1</td><td class="sc-c y1">1</td><td class="sc-c y2">2</td><td class="txt text-amber" style="text-align:right;font-weight:600;">1-step diff</td></tr>
+                    <tr class="muted-row"><td colspan="5" class="text-muted">… 58 more blind-rated answers (configs and LLM scores hidden)</td><td style="text-align:right;" class="text-muted">ordinal α</td></tr>
+                  </tbody>
+                </table>
+
+                <!-- Compact 3x3 Judge vs Human Agreement Matrix -->
+                <div class="agree-wrap">
+                  <div class="agree-meta">
+                    <div class="card-label green" style="margin-bottom:4px;">3 × 3 agreement grid (LLM vs. Human A)</div>
+                    <p style="font-size:12.4px;color:#383128;margin:0;line-height:1.4;">
+                      <strong>57 / 61 (93%)</strong> verdicts fall on the green diagonal. Zero 2-step reversals (0 vs. 2).
+                    </p>
+                  </div>
+                  <table class="agree-mat">
+                    <thead>
+                      <tr><th>LLM \ Hum</th><th>0</th><th>1</th><th>2</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><th>0</th><td class="diag">16</td><td class="off">1</td><td class="zero">0</td></tr>
+                      <tr><th>1</th><td class="off">1</td><td class="diag">15</td><td class="off">1</td></tr>
+                      <tr><th>2</th><td class="zero">0</td><td class="off">1</td><td class="diag">26</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Krippendorff's alpha result + visual threshold gauge -->
+            <div class="card-amber" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div class="card-label">
+                  <span>Inter-rater reliability (EMNLP 2026 study)</span>
+                  <span class="pill pill-green">Reliable</span>
+                </div>
+
+                <div style="display:flex;align-items:baseline;gap:14px;margin:2px 0 6px;">
+                  <div class="font-serif text-amber" style="font-size:46px;font-weight:700;line-height:1;">α = 0.92</div>
+                  <div class="font-mono text-muted" style="font-size:11.8px;line-height:1.35;">Krippendorff ordinal α<br/>all 3 raters (n = 61)</div>
+                </div>
+                <div class="font-mono text-muted" style="font-size:11px;margin-bottom:10px;">
+                  Scale: <strong>1.0</strong> = perfect agreement · <strong>0.0</strong> = no better than chance
+                </div>
+
+                <div class="hv-pairs">
+                  <div class="hv-pair">
+                    <span>Human A ↔ Human B</span>
+                    <strong>0.91</strong>
+                  </div>
+                  <div class="hv-pair">
+                    <span>LLM Judge ↔ Human A</span>
+                    <strong class="text-green">0.95</strong>
+                  </div>
+                  <div class="hv-pair">
+                    <span>LLM Judge ↔ Human B</span>
+                    <strong class="text-green">0.89</strong>
+                  </div>
+                </div>
+
+                <!-- Reliability scale gauge -->
+                <div class="alpha-gauge">
+                  <div class="alpha-scale-bar">
+                    <div class="alpha-zone z-bad" style="width:67%;"></div>
+                    <div class="alpha-zone z-mid" style="width:13%;"></div>
+                    <div class="alpha-zone z-ok" style="width:20%;"></div>
+                    <div class="alpha-pin" style="left:92%;"><span>0.92</span></div>
+                  </div>
+                  <div class="alpha-scale-labels">
+                    <span class="z-bad-lbl" style="width:67%;">&lt; 0.67 Unreliable</span>
+                    <span class="z-mid-lbl" style="width:13%;">0.67–0.80</span>
+                    <span class="z-ok-lbl" style="width:20%;">≥ 0.80 Reliable</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card" style="padding:10px 13px;font-size:13.2px;line-height:1.4;color:#1d1b18;margin-top:10px;">
+                <strong>Why this step matters:</strong> when the LLM judge matches human experts as closely as experts match each other, automated scores can scale safely. Below 0.80, refine the rubric first.
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================================================================
+           SLIDE 17: 4-CARD CALLBACK SCORECARD (BACKUP / SKIP)
+           ================================================================ -->
+      <section id="slide-scorecard" data-section="02 · A Statistician's Approach">
+        <div class="slide-header">
+          <div class="slide-kicker">02 · A Statistician's Approach</div>
+          <h2 class="slide-title">Answering our four questions</h2>
+          <p class="slide-lead">One balanced 36-configuration experiment resolves every architectural and budget question with calibrated evidence.</p>
+        </div>
+
+        <div class="slide-body">
+          <div class="story-q-grid">
+            <div class="story-q-card sc-yes">
+              <div class="story-q-num">01</div>
+              <div style="flex:1;">
+                <div class="sc-top-row">
+                  <div class="story-q-head">Does dense retrieval pay off?</div>
+                  <span class="pill pill-green">Yes · d = +0.98</span>
+                </div>
+                <div class="story-q-desc">Lifts mean quality from <strong>0.94 (BM25)</strong> to <strong>1.67 (Dense)</strong> (+0.73 pts, p &lt; 0.001), beating BM25 roughly 3 out of 4 times.</div>
+              </div>
+            </div>
+
+            <div class="story-q-card sc-yes">
+              <div class="story-q-num">02</div>
+              <div style="flex:1;">
+                <div class="sc-top-row">
+                  <div class="story-q-head">Which component matters most?</div>
+                  <span class="pill pill-green">Retrieval #1</span>
+                </div>
+                <div class="story-q-desc"><strong>Retrieval</strong> drives the largest gain (partial η² = 0.29), followed by <strong>reranking</strong> (0.12) and <strong>model size</strong> (0.07).</div>
+              </div>
+            </div>
+
+            <div class="story-q-card sc-no">
+              <div class="story-q-num">03</div>
+              <div style="flex:1;">
+                <div class="sc-top-row">
+                  <div class="story-q-head">Is better prompting already enough?</div>
+                  <span class="pill pill-red">No · p = 0.37</span>
+                </div>
+                <div class="story-q-desc">Stepwise vs. plain phrasing shows no measurable effect (<strong>1.31 vs. 1.30</strong>, d = +0.02, 95% CI crosses zero).</div>
+              </div>
+            </div>
+
+            <div class="story-q-card sc-yes">
+              <div class="story-q-num">04</div>
+              <div style="flex:1;">
+                <div class="sc-top-row">
+                  <div class="story-q-head">Can we cut inference costs?</div>
+                  <span class="pill pill-amber">Yes · −78% cost</span>
+                </div>
+                <div class="story-q-desc"><strong>Dense + Cross-enc. + 20B (1.81)</strong> is statistically tied with 120B + LLM rerank (1.89, p = 0.092), saving <strong>78% cost</strong> and <strong>87% energy</strong>.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================================================================
+           SLIDE 18: CAFE SOFTWARE ARCHITECTURE (PART 3)
+           ================================================================ -->
+      <section id="slide-arch" data-section="03 · Implemented in CAFE">
+        <div class="slide-header">
+          <div class="slide-kicker">03 · Implemented in CAFE</div>
+          <h2 class="slide-title">Under the hood: CAFE software architecture</h2>
+          <p class="slide-lead">A modular Python package consumed by both scripts and a Dockerised web application.</p>
+        </div>
+
+        <div class="slide-body">
+          <div class="arch-card">
+            <svg id="arch-svg" viewBox="0 0 1120 400" style="width:100%;height:396px;display:block;overflow:visible;">
+              <defs>
+                <marker id="arch-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#7a7060"/>
+                </marker>
+                <marker id="arch-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#b37800"/>
+                </marker>
+                <marker id="arch-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b648a"/>
+                </marker>
+                <marker id="arch-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#2c7847"/>
+                </marker>
+              </defs>
+
+              <!-- ============================================================
+                   LEFT COLUMN: USERS & CLIENTS (x = 8 .. 206)
+                   ============================================================ -->
+              <!-- Client 1: Browser Users -->
+              <g class="arch-node" data-arch-node="webapp">
+                <rect class="arch-box" x="8" y="34" width="196" height="106" rx="8" fill="#ffffff" stroke="#c4b8a1" stroke-width="1.4"/>
+                <!-- Standard Users Icon -->
+                <g transform="translate(86, 48)" fill="none" stroke="#2b648a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="14" cy="9" r="5"/>
+                  <path d="M 4 24 C 4 18.5 8.5 16 14 16 C 19.5 16 24 18.5 24 24"/>
+                  <circle cx="27" cy="11" r="3.6" opacity="0.65"/>
+                  <path d="M 26 17 C 30.2 17.4 33 19.6 33 24" opacity="0.65"/>
+                </g>
+                <text x="106" y="96" fill="#1d1b18" font-family="IBM Plex Serif" font-size="14.5" font-weight="700" text-anchor="middle">Domain Experts</text>
+                <text x="106" y="114" fill="#6d6354" font-family="IBM Plex Sans" font-size="11.5" text-anchor="middle">Product &amp; business teams</text>
+                <text x="106" y="130" fill="#2b648a" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">Browser · no code</text>
+              </g>
+
+              <!-- Client 2: Researchers / Python & CLI -->
+              <g class="arch-node" data-arch-node="python">
+                <rect class="arch-box" x="8" y="242" width="196" height="114" rx="8" fill="#ffffff" stroke="#c4b8a1" stroke-width="1.4"/>
+                <!-- Standard Terminal / Code Icon -->
+                <g transform="translate(89, 256)" fill="none" stroke="#8f6100" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="30" height="22" rx="3.5" fill="#fdf8e8"/>
+                  <polyline points="8,11 13,14.5 8,18"/>
+                  <line x1="16" y1="18" x2="24" y2="18"/>
+                </g>
+                <text x="106" y="303" fill="#1d1b18" font-family="IBM Plex Serif" font-size="14.5" font-weight="700" text-anchor="middle">Researchers &amp; Devs</text>
+                <text x="106" y="321" fill="#6d6354" font-family="IBM Plex Sans" font-size="11.5" text-anchor="middle">Scripts, notebooks &amp; CLI</text>
+                <text x="106" y="338" fill="#8f6100" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">import cafe · cafe run</text>
+              </g>
+
+              <!-- ============================================================
+                   CENTER-TOP: CAFE WEB APP CONTAINER (Docker Compose)
+                   ============================================================ -->
+              <g class="arch-node" data-arch-node="webapp">
+                <rect x="266" y="8" width="554" height="154" rx="10" fill="#f3f8fc" stroke="#8eb8d4" stroke-width="1.5" stroke-dasharray="6 3.5"/>
+                <rect x="282" y="-2" width="232" height="20" rx="4" fill="#2b648a"/>
+                <text x="398" y="11.5" fill="#ffffff" font-family="IBM Plex Mono" font-size="9.8" font-weight="600" text-anchor="middle">CAFE Web App · Docker Compose</text>
+
+                <!-- Sub-component 1: React Frontend (Browser icon) -->
+                <rect class="arch-box" x="286" y="34" width="218" height="106" rx="7" fill="#ffffff" stroke="#2b648a" stroke-width="1.6"/>
+                <g transform="translate(302, 48)" fill="none" stroke="#2b648a" stroke-width="1.6">
+                  <rect x="0" y="0" width="28" height="22" rx="3" fill="#eef5fa"/>
+                  <line x1="0" y1="6.5" x2="28" y2="6.5"/>
+                  <circle cx="4.5" cy="3.2" r="1" fill="#2b648a" stroke="none"/>
+                  <circle cx="8.5" cy="3.2" r="1" fill="#2b648a" stroke="none"/>
+                  <circle cx="12.5" cy="3.2" r="1" fill="#2b648a" stroke="none"/>
+                </g>
+                <text x="342" y="61" fill="#1d1b18" font-family="IBM Plex Serif" font-size="14.5" font-weight="700">Web UI (Frontend)</text>
+                <text x="342" y="76" fill="#2b648a" font-family="IBM Plex Mono" font-size="10.2" font-weight="600">React · Vite · TypeScript</text>
+                <line x1="300" y1="88" x2="490" y2="88" stroke="#e4edf4" stroke-width="1"/>
+                <text x="302" y="106" fill="#524a3e" font-family="IBM Plex Sans" font-size="11.2">• Study setup &amp; rubric editor</text>
+                <text x="302" y="124" fill="#524a3e" font-family="IBM Plex Sans" font-size="11.2">• Blind rating UI &amp; interactive charts</text>
+
+                <!-- Arrow Frontend -> Backend -->
+                <text x="541" y="77" fill="#2b648a" font-family="IBM Plex Mono" font-size="9.5" font-weight="600" text-anchor="middle">REST / JSON</text>
+                <line x1="504" y1="87" x2="574" y2="87" stroke="#2b648a" stroke-width="1.8" marker-end="url(#arch-arr-blue)"/>
+
+                <!-- Sub-component 2: FastAPI Backend (Server stack icon) -->
+                <rect class="arch-box" x="580" y="34" width="220" height="106" rx="7" fill="#ffffff" stroke="#2b648a" stroke-width="1.6"/>
+                <g transform="translate(596, 47)" fill="none" stroke="#2b648a" stroke-width="1.6">
+                  <rect x="0" y="0" width="26" height="10" rx="2" fill="#eef5fa"/>
+                  <rect x="0" y="13" width="26" height="10" rx="2" fill="#eef5fa"/>
+                  <circle cx="5" cy="5" r="1.3" fill="#2b648a" stroke="none"/>
+                  <circle cx="5" cy="18" r="1.3" fill="#2b648a" stroke="none"/>
+                  <line x1="10" y1="5" x2="21" y2="5"/>
+                  <line x1="10" y1="18" x2="21" y2="18"/>
+                </g>
+                <text x="634" y="61" fill="#1d1b18" font-family="IBM Plex Serif" font-size="14.5" font-weight="700">API Server (Backend)</text>
+                <text x="634" y="76" fill="#2b648a" font-family="IBM Plex Mono" font-size="10.2" font-weight="600">FastAPI · Uvicorn (Python)</text>
+                <line x1="594" y1="88" x2="786" y2="88" stroke="#e4edf4" stroke-width="1"/>
+                <text x="596" y="106" fill="#524a3e" font-family="IBM Plex Sans" font-size="11.2">• Discovers pipelines &amp; runs jobs</text>
+                <text x="596" y="124" fill="#524a3e" font-family="IBM Plex Sans" font-size="11.2">• Persists results &amp; human ratings</text>
+              </g>
+
+              <!-- ============================================================
+                   CENTER-BOTTOM: cafe-core PYTHON PACKAGE (CENTERPIECE!)
+                   ============================================================ -->
+              <g class="arch-node" data-arch-node="core">
+                <rect class="arch-box" x="266" y="210" width="554" height="182" rx="10" fill="#fdfaf2" stroke="#d69600" stroke-width="2.1"/>
+                <!-- Standard 3D Package Cube Icon + Header -->
+                <rect x="282" y="199" width="292" height="22" rx="4" fill="#1d1b18"/>
+                <g transform="translate(291, 203)" fill="none" stroke="#f2be35" stroke-width="1.35" stroke-linejoin="round">
+                  <polygon points="7,0.5 13,3.8 13,10.2 7,13.5 1,10.2 1,3.8"/>
+                  <polyline points="1,3.8 7,7 13,3.8"/>
+                  <line x1="7" y1="7" x2="7" y2="13.5"/>
+                </g>
+                <text x="313" y="213.5" fill="#faf6ec" font-family="IBM Plex Mono" font-size="10" font-weight="600">cafe-core · Python Package (Apache-2.0)</text>
+
+                <text x="284" y="242" fill="#6d6354" font-family="IBM Plex Sans" font-size="11.8">Core statistical &amp; experimental library installed via <tspan font-family="IBM Plex Mono" fill="#8f6100" font-weight="600">pip install cafe-core</tspan></text>
+
+                <!-- 4 Internal Library Sub-modules -->
+                <rect x="284" y="256" width="122" height="82" rx="6" fill="#ffffff" stroke="#e5d4a6" stroke-width="1.2"/>
+                <text x="345" y="276" fill="#8f6100" font-family="IBM Plex Mono" font-size="10.5" font-weight="700" text-anchor="middle">design</text>
+                <text x="345" y="295" fill="#383128" font-family="IBM Plex Sans" font-size="11" text-anchor="middle">Factorial grids</text>
+                <text x="345" y="311" fill="#383128" font-family="IBM Plex Sans" font-size="11" text-anchor="middle">Preflight check</text>
+                <text x="345" y="327" fill="#6d6354" font-family="IBM Plex Mono" font-size="9.5" text-anchor="middle">replications (k)</text>
+
+                <rect x="416" y="256" width="122" height="82" rx="6" fill="#ffffff" stroke="#bfd6e6" stroke-width="1.2"/>
+                <text x="477" y="276" fill="#2b648a" font-family="IBM Plex Mono" font-size="10.5" font-weight="700" text-anchor="middle">execution</text>
+                <text x="477" y="295" fill="#383128" font-family="IBM Plex Sans" font-size="11" text-anchor="middle">Async runner</text>
+                <text x="477" y="311" fill="#383128" font-family="IBM Plex Sans" font-size="11" text-anchor="middle">Checkpoints</text>
+                <text x="477" y="327" fill="#6d6354" font-family="IBM Plex Mono" font-size="9.5" text-anchor="middle">cost · s · Wh</text>
+
+                <rect x="548" y="256" width="122" height="82" rx="6" fill="#ffffff" stroke="#b5d4bf" stroke-width="1.2"/>
+                <text x="609" y="276" fill="#2c7847" font-family="IBM Plex Mono" font-size="10.5" font-weight="700" text-anchor="middle">judging</text>
+                <text x="609" y="295" fill="#383128" font-family="IBM Plex Sans" font-size="11" text-anchor="middle">LLM judge</text>
+                <text x="609" y="311" fill="#383128" font-family="IBM Plex Sans" font-size="11" text-anchor="middle">Blind sheets</text>
+                <text x="609" y="327" fill="#6d6354" font-family="IBM Plex Mono" font-size="9.5" text-anchor="middle">Krippendorff α</text>
+
+                <rect x="680" y="256" width="122" height="82" rx="6" fill="#ffffff" stroke="#dfcaa0" stroke-width="1.2"/>
+                <text x="741" y="276" fill="#8f6100" font-family="IBM Plex Mono" font-size="10.5" font-weight="700" text-anchor="middle">stats</text>
+                <text x="741" y="295" fill="#383128" font-family="IBM Plex Sans" font-size="11" text-anchor="middle">ANOVA &amp; d</text>
+                <text x="741" y="311" fill="#383128" font-family="IBM Plex Sans" font-size="11" text-anchor="middle">CLMM · GLMM</text>
+                <text x="741" y="327" fill="#6d6354" font-family="IBM Plex Mono" font-size="9.5" text-anchor="middle">Pareto front</text>
+
+                <!-- Internal module flow chevrons -->
+                <text x="411" y="301" fill="#9c8f78" font-family="IBM Plex Mono" font-size="11" font-weight="700" text-anchor="middle">›</text>
+                <text x="543" y="301" fill="#9c8f78" font-family="IBM Plex Mono" font-size="11" font-weight="700" text-anchor="middle">›</text>
+                <text x="675" y="301" fill="#9c8f78" font-family="IBM Plex Mono" font-size="11" font-weight="700" text-anchor="middle">›</text>
+
+                <!-- Bottom automated-under-the-hood bar inside package -->
+                <rect x="284" y="349" width="518" height="29" rx="5" fill="#faf3df" stroke="#ead7a1" stroke-width="1"/>
+                <text x="543" y="368" fill="#5b4618" font-family="IBM Plex Sans" font-size="11.5" font-weight="600" text-anchor="middle">Single source of truth: Web App and Python scripts execute the exact same statistical engine.</text>
+              </g>
+
+              <!-- ============================================================
+                   RIGHT COLUMN: DATABASE & EXTERNAL RUNTIMES (x = 892 .. 1112)
+                   ============================================================ -->
+              <!-- Infra 1: PostgreSQL Database (Classic 3D Database Cylinder!) -->
+              <g class="arch-node" data-arch-node="webapp">
+                <rect class="arch-box" x="892" y="34" width="220" height="106" rx="8" fill="#ffffff" stroke="#2b648a" stroke-width="1.5"/>
+                <!-- Standard 3D Database Cylinder Icon -->
+                <g transform="translate(910, 58)" fill="#eef5fa" stroke="#2b648a" stroke-width="1.7">
+                  <path d="M 2 9 L 2 35 C 2 39 11 42 20 42 C 29 42 38 39 38 35 L 38 9 Z"/>
+                  <ellipse cx="20" cy="9" rx="18" ry="6.5" fill="#dbeaf5"/>
+                  <path d="M 2 18 C 2 22 11 25 20 25 C 29 25 38 22 38 18" fill="none"/>
+                  <path d="M 2 27 C 2 31 11 34 20 34 C 29 34 38 31 38 27" fill="none"/>
+                </g>
+                <text x="964" y="74" fill="#1d1b18" font-family="IBM Plex Serif" font-size="14.5" font-weight="700">PostgreSQL 16</text>
+                <text x="964" y="92" fill="#2b648a" font-family="IBM Plex Mono" font-size="10" font-weight="600">Relational database</text>
+                <text x="964" y="110" fill="#6d6354" font-family="IBM Plex Sans" font-size="11">Studies, replies, rubrics,</text>
+                <text x="964" y="124" fill="#6d6354" font-family="IBM Plex Sans" font-size="11">verdicts &amp; human ratings</text>
+              </g>
+
+              <!-- Infra 2: LLM & RAG Cloud Providers (Classic Cloud Icon) -->
+              <g class="arch-node" data-arch-node="infra">
+                <rect class="arch-box" x="892" y="198" width="220" height="58" rx="8" fill="#ffffff" stroke="#b9d4e6" stroke-width="1.4" stroke-dasharray="4 2.5"/>
+                <g transform="translate(908, 213)" fill="#eef5fa" stroke="#2b648a" stroke-width="1.7" stroke-linejoin="round">
+                  <path d="M 9 23 H 27 A 6.5 6.5 0 0 0 28 10.2 A 9 9 0 0 0 11 7.8 A 6.5 6.5 0 0 0 9 23 Z"/>
+                </g>
+                <text x="954" y="223" fill="#1d1b18" font-family="IBM Plex Serif" font-size="13.5" font-weight="700">LLM &amp; RAG APIs</text>
+                <text x="952" y="241" fill="#6d6354" font-family="IBM Plex Mono" font-size="9.2">OpenRouter · Ollama · Local</text>
+              </g>
+
+              <!-- Infra 3: R Statistical Runtime (Gear / R Engine Icon) -->
+              <g class="arch-node" data-arch-node="infra">
+                <rect class="arch-box" x="892" y="268" width="220" height="58" rx="8" fill="#ffffff" stroke="#e0c994" stroke-width="1.4" stroke-dasharray="4 2.5"/>
+                <g transform="translate(909, 281)">
+                  <rect x="0" y="0" width="32" height="32" rx="6" fill="#fdf4d7" stroke="#c48a00" stroke-width="1.6"/>
+                  <text x="16" y="22" fill="#8f6100" font-family="IBM Plex Serif" font-size="18" font-weight="700" text-anchor="middle">R</text>
+                </g>
+                <text x="954" y="293" fill="#1d1b18" font-family="IBM Plex Serif" font-size="13.5" font-weight="700">R Runtime</text>
+                <text x="954" y="311" fill="#6d6354" font-family="IBM Plex Mono" font-size="9.8">Rscript · ordinal · lme4</text>
+              </g>
+
+              <!-- Infra 4: File Storage (Classic Folded Document Icon) -->
+              <g class="arch-node" data-arch-node="infra">
+                <rect class="arch-box" x="892" y="338" width="220" height="54" rx="8" fill="#ffffff" stroke="#b2d4bd" stroke-width="1.4" stroke-dasharray="4 2.5"/>
+                <g transform="translate(913, 350)" fill="#edf5ef" stroke="#2c7847" stroke-width="1.6" stroke-linejoin="round">
+                  <path d="M 3 1 H 15 L 22 8 V 28 H 3 Z"/>
+                  <polyline points="15,1 15,8 22,8" fill="none"/>
+                  <line x1="7" y1="14" x2="18" y2="14"/>
+                  <line x1="7" y1="19" x2="18" y2="19"/>
+                  <line x1="7" y1="24" x2="14" y2="24"/>
+                </g>
+                <text x="954" y="361" fill="#1d1b18" font-family="IBM Plex Serif" font-size="13.5" font-weight="700">Files &amp; Exports</text>
+                <text x="954" y="378" fill="#6d6354" font-family="IBM Plex Mono" font-size="9.8">JSONL checkpoints · CSV</text>
+              </g>
+
+              <!-- ============================================================
+                   CONNECTING ARROWS (CLEAN STRAIGHT ORTHOGONAL, ZERO CROSSINGS!)
+                   ============================================================ -->
+              <!-- Browser Users -> React Frontend -->
+              <g class="arch-edge" data-arch-edge="webapp">
+                <text x="242" y="77" fill="#2b648a" font-family="IBM Plex Mono" font-size="9.5" font-weight="600" text-anchor="middle">HTTPS</text>
+                <line x1="204" y1="87" x2="281" y2="87" stroke="#2b648a" stroke-width="1.9" marker-end="url(#arch-arr-blue)"/>
+              </g>
+
+              <!-- FastAPI Backend -> PostgreSQL DB -->
+              <g class="arch-edge" data-arch-edge="webapp">
+                <text x="846" y="77" fill="#2b648a" font-family="IBM Plex Mono" font-size="9.5" font-weight="600" text-anchor="middle">SQL</text>
+                <line x1="800" y1="87" x2="887" y2="87" stroke="#2b648a" stroke-width="1.9" marker-start="url(#arch-arr-blue)" marker-end="url(#arch-arr-blue)"/>
+              </g>
+
+              <!-- KEY CONSUMPTION ARROW: FastAPI Backend -> cafe-core Package -->
+              <g class="arch-edge" data-arch-edge="webapp core">
+                <line x1="690" y1="140" x2="690" y2="205" stroke="#b37800" stroke-width="2.2" marker-end="url(#arch-arr-amber)"/>
+                <rect x="698" y="166" width="110" height="19" rx="4" fill="#fdf4d7" stroke="#e6a600" stroke-width="1"/>
+                <text x="753" y="179" fill="#8f6100" font-family="IBM Plex Mono" font-size="9.5" font-weight="700" text-anchor="middle">consumes package</text>
+              </g>
+
+              <!-- Researchers / Python -> cafe-core Package -->
+              <g class="arch-edge" data-arch-edge="python core">
+                <text x="235" y="289" fill="#8f6100" font-family="IBM Plex Mono" font-size="9.5" font-weight="600" text-anchor="middle">imports</text>
+                <line x1="204" y1="299" x2="261" y2="299" stroke="#b37800" stroke-width="2.1" marker-end="url(#arch-arr-amber)"/>
+              </g>
+
+              <!-- cafe-core -> LLM APIs / R Runtime / Files -->
+              <g class="arch-edge" data-arch-edge="core infra">
+                <text x="856" y="219" fill="#2b648a" font-family="IBM Plex Mono" font-size="9" text-anchor="middle">async API</text>
+                <line x1="820" y1="227" x2="887" y2="227" stroke="#2b648a" stroke-width="1.7" stroke-dasharray="4 2.5" marker-start="url(#arch-arr-blue)" marker-end="url(#arch-arr-blue)"/>
+
+                <text x="856" y="289" fill="#8f6100" font-family="IBM Plex Mono" font-size="9" text-anchor="middle">subprocess</text>
+                <line x1="820" y1="297" x2="887" y2="297" stroke="#b37800" stroke-width="1.7" stroke-dasharray="4 2.5" marker-start="url(#arch-arr-amber)" marker-end="url(#arch-arr-amber)"/>
+
+                <text x="856" y="357" fill="#2c7847" font-family="IBM Plex Mono" font-size="9" text-anchor="middle">read/write</text>
+                <line x1="820" y1="365" x2="887" y2="365" stroke="#2c7847" stroke-width="1.7" stroke-dasharray="4 2.5" marker-start="url(#arch-arr-green)" marker-end="url(#arch-arr-green)"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="card-soft" id="arch-live-note" style="font-size:14px;color:#1d1b18;margin-top:10px;padding:9px 15px;">
+            <strong>Layered design:</strong> all experimental design and statistics live once in <code>cafe-core</code>; both Python scripts and the Dockerised web app consume the exact same package.
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================================================================
+           SLIDE 19: USING CAFE IN PYTHON (PART 3)
+           ================================================================ -->
+      <section id="slide-python-api" data-section="03 · Implemented in CAFE">
+        <div class="slide-header">
+          <div class="slide-kicker">03 · Implemented in CAFE</div>
+          <h2 class="slide-title">Packaged in CAFE: running a study in Python</h2>
+          <p class="slide-lead">Define your dataset, rubric, and pipeline stages with decorators. CAFE runs the factorial grid, judges replies, and calls R.</p>
+        </div>
+
+        <div class="slide-body">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+            <span class="font-mono text-muted" style="font-size:12px;">Composed pipeline API (<code>cafe-core</code> · Python &amp; R)</span>
+            <span class="pill">pip install "cafe-core[all]"</span>
+          </div>
+
+          <div class="grid-2-left" style="align-items:stretch;">
+            <div>
+<pre class="code-panel"><span class="kw">import</span> cafe
+
+<span class="cm"># 1. Dataset (question + gold answer) &amp; Rubric (0, 1, 2)</span>
+support_qa = [{<span class="str">"id"</span>: <span class="str">"q01"</span>, <span class="str">"text"</span>: <span class="str">"Annual plan auto-renewed 5 days ago..."</span>,
+               <span class="str">"reference"</span>: <span class="str">"14-day grace refund via Billing Portal (§4.2)."</span>}]
+rubric = cafe.Rubric(<span class="str">"correctness"</span>, scale_type=<span class="str">"ordinal"</span>, levels=[
+    cafe.Level(<span class="num">0</span>, <span class="str">"incorrect"</span>, <span class="str">"Wrong or off-topic."</span>),
+    cafe.Level(<span class="num">1</span>, <span class="str">"partial"</span>,   <span class="str">"Partly correct, key detail missing."</span>),
+    cafe.Level(<span class="num">2</span>, <span class="str">"correct"</span>,   <span class="str">"Factually complete and accurate."</span>)])
+
+<span class="cm"># 2. Define CAIS stages (@technique) &amp; sequential pipeline (@compose)</span>
+pipe = cafe.Pipeline(<span class="str">"support-rag"</span>)
+<span class="dec">@pipe.technique</span>(<span class="str">"retrieve"</span>, <span class="str">"dense"</span>, cost_usd=<span class="num">0.00001</span>, energy_wh=<span class="num">0.004</span>)
+<span class="kw">async def</span> <span class="fn">dense_retrieve</span>(q): <span class="kw">return await</span> policy_index.search(q, k=<span class="num">5</span>)
+
+<span class="dec">@pipe.compose</span>
+<span class="kw">async def</span> <span class="fn">answer</span>(q, retrieve, rerank, prompt, model):
+    <span class="kw">return await</span> model(prompt(q, <span class="kw">await</span> rerank(q, <span class="kw">await</span> retrieve(q))))
+
+<span class="cm"># 3. Bring everything together in cafe.Study() and evaluate</span>
+study = cafe.Study(
+    name=<span class="str">"support-rag"</span>, system=pipe, dataset=support_qa, rubric=rubric,
+    factors=[pipe.factor(<span class="str">"retrieve"</span>), pipe.factor(<span class="str">"rerank"</span>),
+             pipe.factor(<span class="str">"prompt"</span>),   pipe.factor(<span class="str">"model"</span>)],
+    judge=cafe.LLMJudge(<span class="str">"openrouter/deepseek/deepseek-v4-pro"</span>), replications=<span class="num">2</span>)
+result = study.evaluate()
+<span class="kw">print</span>(result.report())            <span class="cm"># means, ANOVA, Cohen's d, CLMM</span></pre>
+            </div>
+
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div class="card-label">What CAFE handles automatically</div>
+                <ul class="bullets compact" style="margin-bottom:16px;">
+                  <li><strong>Preflight check:</strong> runs 1 item per config and estimates total calls, time, cost, and design warnings.</li>
+                  <li><strong>Crash-safe runs:</strong> executes asynchronously with JSONL checkpoints so interrupted studies resume cleanly.</li>
+                  <li><strong>Scale-matched R models:</strong> fits <code>ordinal::clmm</code> via Rscript and verifies convergence.</li>
+                  <li><strong>Full audit trail:</strong> records every reply, cost, energy (Wh), latency, and judge verdict.</li>
+                </ul>
+
+                <div class="modal-trigger-stack">
+                  <button class="btn modal-launch-btn primary" data-open-modal="report">
+                    <span>▶</span> View real <code>result.report()</code> + <code>pareto()</code> output
+                  </button>
+                  <button class="btn modal-launch-btn secondary" data-open-modal="code">
+                    <span>{ }</span> Inspect full script (stages + rubric + human audit)
+                  </button>
+                </div>
+              </div>
+
+              <div class="card-soft font-mono" style="padding:9px 12px;font-size:11.5px;color:#383128;line-height:1.48;margin-top:12px;">
+                $ cafe doctor &nbsp;# verify Python, R &amp; API keys<br/>
+                $ cafe run study.py --checkpoint run.jsonl
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================================================================
+           SLIDE 20: CAFE WEB APPLICATION CAPABILITIES & LIVE DEMO (PART 3)
+           ================================================================ -->
+      <section data-section="03 · Implemented in CAFE">
+        <div class="slide-header">
+          <div class="slide-kicker">03 · Implemented in CAFE</div>
+          <h2 class="slide-title">CAFE web application: platform capabilities</h2>
+        </div>
+
+        <div class="slide-body">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <div class="btn-row">
+              <button class="btn btn-accent active" data-demo-shot="techniques">1. Techniques &amp; factors</button>
+              <button class="btn" data-demo-shot="rubrics">2. Rubrics &amp; judge</button>
+              <button class="btn" data-demo-shot="results">3. Attribution &amp; results</button>
+              <button class="btn" data-demo-shot="raters">4. Human raters (α)</button>
+            </div>
+            <a class="demo-link-btn" href="https://cafe-ai.de/demo/studies" target="_blank" rel="noopener">
+              Live demo: cafe-ai.de/demo/studies ↗
+            </a>
+          </div>
+
+          <div class="grid-2-left" style="align-items:stretch;">
+            <div class="screen-frame">
+              <div class="screen-chrome">
+                <div class="screen-dots"><span></span><span></span><span></span></div>
+                <span id="demo-shot-url">cafe-ai.de/demo/techniques</span>
+                <span></span>
+              </div>
+              <img id="demo-shot-img" src="./assets/screens/cap_techniques.png" alt="CAFE web application capability screenshot" />
+            </div>
+
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div class="card-label" id="demo-shot-title">Pipeline &amp; factor registry</div>
+                <p id="demo-shot-caption" style="font-size:14.2px;color:#383128;margin:0 0 12px;line-height:1.48;"></p>
+                <ul class="bullets compact">
+                  <li>Manage pipelines, datasets, rubrics, and studies from one workspace.</li>
+                  <li>Filter statistical results by question category or difficulty.</li>
+                  <li>Run blind human rating sessions and compute Krippendorff's α live.</li>
+                </ul>
+              </div>
+
+              <div style="display:flex;align-items:center;gap:14px;padding-top:12px;border-top:1px solid #e2dacb;">
+                <img src="./assets/qr/qr-demo.svg" alt="QR code to cafe-ai.de/demo" style="width:82px;height:82px;border:1px solid #e2dacb;border-radius:4px;padding:3px;background:#fff;" />
+                <div style="font-size:13px;line-height:1.45;">
+                  <div class="font-mono" style="font-weight:600;color:#1d1b18;">cafe-ai.de/demo/studies</div>
+                  <div class="text-muted">FastAPI + React + PostgreSQL<br/>Self-hostable via Docker Compose</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+
+
+      <!-- ================================================================
+           SLIDE 21: OUTLOOK & ROADMAP (PART 4 — BACKUP / SKIP)
+           ================================================================ -->
+      <section id="slide-outlook" data-section="04 · Outlook, Limitations & Summary">
+        <div class="slide-header">
+          <div class="slide-kicker">04 · Outlook, Limitations &amp; Summary</div>
+          <h2 class="slide-title">What comes next: roadmap and open research</h2>
+          <p class="slide-lead">Planned directions across multi-turn evaluation, automated judging, experimental design, and workflow tooling.</p>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-2" style="gap:16px;margin-bottom:14px;">
+            <div class="card">
+              <div class="card-label blue">1. Multi-turn agents and live traces</div>
+              <ul class="bullets compact">
+                <li>Extend <code>(1 | question)</code> to nested sessions <code>(1 | session / turn)</code> to track how errors propagate across dialogue turns.</li>
+                <li>Evaluate production pipelines straight from OpenTelemetry traces without rewriting application code.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-label">2. Faster, debiased judging</div>
+              <ul class="bullets compact">
+                <li>Replace expensive cloud LLM judges with compact on-premise Typed Decision Models scored in a single forward pass.</li>
+                <li>Combine automated scores with a small human sample via Prediction-Powered Inference to debias effect estimates.</li>
+                <li>Add pairwise A-vs-B judging and multi-criteria rubrics (correctness, faithfulness, tone).</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-label green">3. Scaling larger factor spaces</div>
+              <ul class="bullets compact">
+                <li>Cache unchanged retrieval or preprocessing stages across configurations so repeated work is not recomputed.</li>
+                <li>Add split-plot designs for expensive knobs, plus Bayesian optimisation (<em>Optimise mode</em>) for large spaces.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-label muted">4. Statistics and everyday workflow</div>
+              <ul class="bullets compact">
+                <li>Provide sample-size advice ("add N questions") and hierarchical rater models across stakeholder groups.</li>
+                <li>Add a guided <em>"Does capability X help?"</em> wizard, system-vs-system A/B tests, and one-click LaTeX export.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card-soft" style="padding:9px 15px;display:flex;align-items:center;justify-content:space-between;font-size:13px;">
+            <span class="text-muted">Tracked publicly under Apache-2.0 open source.</span>
+            <a class="font-mono" href="https://cafe-ai.de/roadmap.html" target="_blank" rel="noopener" style="color:#2b648a;font-weight:600;text-decoration:none;">cafe-ai.de/roadmap.html ↗</a>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================================================================
+           SLIDE 22: LIMITATIONS & WHEN NOT TO USE CAFE (PART 4)
+           ================================================================ -->
+      <section id="slide-limitations" data-section="04 · Outlook, Limitations & Summary">
+        <div class="slide-header">
+          <div class="slide-kicker">04 · Outlook, Limitations &amp; Summary</div>
+          <h2 class="slide-title">Limitations and when CAFE is not the right tool</h2>
+          <p class="slide-lead">Designed experiments produce clear causal evidence, at a practical cost that does not suit every stage of a project.</p>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-2" style="gap:16px;margin-bottom:14px;">
+            <div class="card">
+              <div class="card-label red">1. Combinatorial run cost</div>
+              <p style="font-size:14px;line-height:1.48;color:#383128;margin:0;">
+                Full factorials multiply quickly (<code>configs × questions × reps</code>). Five factors with three levels each already produce 243 configurations, so teams must prune weak levels upfront or use fractional screening designs.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-label">2. Judge ceiling on subjective rubrics</div>
+              <p style="font-size:14px;line-height:1.48;color:#383128;margin:0;">
+                Automated judges reach high reliability on factual 0–2 rubrics (α = 0.92), whereas tone, helpfulness, or open-ended writing remain noisier and require larger blind human checks.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-label blue">3. Upfront setup overhead</div>
+              <p style="font-size:14px;line-height:1.48;color:#383128;margin:0;">
+                Curating a test set, writing a rubric, and wrapping pipeline stages takes time. During rapid first-day prototyping, ad-hoc manual testing is faster until candidate designs stabilise.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-label muted">4. Statistical runtime and sample size</div>
+              <p style="font-size:14px;line-height:1.48;color:#383128;margin:0;">
+                Ordinal mixed models (<code>ordinal::clmm</code>) require an R installation alongside Python, and full interaction models need enough test questions (typically 30 or more) to converge reliably.
+              </p>
+            </div>
+          </div>
+
+          <div class="card-amber" style="padding:10px 15px;font-size:13.8px;line-height:1.44;color:#1d1b18;">
+            <strong>Rule of thumb:</strong> prototype quickly by hand, then run a CAFE factorial study before committing engineering time or production model spend.
+          </div>
+        </div>
+
+      </section>
+
+
+
+      <!-- ================================================================
+           SLIDE 23: SUMMARY & RESOURCES (PART 4 — WITH QR CODE FOR Q&A)
+           ================================================================ -->
+      <section data-section="04 · Outlook, Limitations & Summary">
+        <div class="slide-header">
+          <div class="slide-kicker">04 · Outlook, Limitations &amp; Summary</div>
+          <h2 class="slide-title">Key takeaways and resources</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="card" style="margin-bottom:18px;">
+            <ul class="bullets" style="gap:11px;">
+              <li><strong>Designed experiments fit compound AI systems:</strong> factorial designs separate main effects and interactions from a single balanced set of runs.</li>
+              <li><strong>Mixed models control for question difficulty and scale:</strong> blocking by question sharpens inference, and CLMM fits match ordinal rubrics.</li>
+              <li><strong>Statistical attribution supports practical trade-offs:</strong> placing quality alongside cost, latency, and energy shows when strong retrieval replaces a larger model.</li>
+              <li><strong>Open source and reproducible:</strong> available as a Python package (<code>pip install cafe-core</code>) and a self-hostable web application under Apache-2.0.</li>
+            </ul>
+          </div>
+
+          <div class="grid-4">
+            <a class="link-tile" href="https://cafe-ai.de" target="_blank" rel="noopener">
+              <div class="font-mono text-amber" style="font-size:11px;margin-bottom:4px;">Project website</div>
+              <div class="font-mono" style="font-size:13.5px;font-weight:600;color:#1d1b18;">cafe-ai.de</div>
+            </a>
+            <a class="link-tile" href="https://cafe-ai.de/demo/studies" target="_blank" rel="noopener">
+              <div class="font-mono text-green" style="font-size:11px;margin-bottom:4px;">Live web demo</div>
+              <div class="font-mono" style="font-size:13.5px;font-weight:600;color:#1d1b18;">cafe-ai.de/demo/studies</div>
+            </a>
+            <a class="link-tile" href="https://github.com/fabian-lu/Cafe" target="_blank" rel="noopener">
+              <div class="font-mono text-blue" style="font-size:11px;margin-bottom:4px;">Source code</div>
+              <div class="font-mono" style="font-size:13.5px;font-weight:600;color:#1d1b18;">github.com/fabian-lu/Cafe</div>
+            </a>
+            <a class="link-tile" href="https://aclanthology.org/2026.emnlp-demos.50/" target="_blank" rel="noopener">
+              <div class="font-mono text-muted" style="font-size:11px;margin-bottom:4px;">Paper (ACL Anthology)</div>
+              <div class="font-mono" style="font-size:13.5px;font-weight:600;color:#1d1b18;">2026.emnlp-demos.50</div>
+            </a>
+          </div>
+        </div>
+
+        <div class="title-footer" style="padding-top:12px;flex-shrink:0;">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <img src="./assets/qr/qr-demo.svg" alt="QR code to cafe-ai.de/demo" style="width:62px;height:62px;border:1px solid #e2dacb;border-radius:4px;padding:2px;background:#fff;" />
+            <div>
+              <div class="font-serif" style="font-size:19px;font-weight:700;">Thank you. Questions and discussion</div>
+              <div class="font-mono text-muted" style="font-size:12.5px;margin-top:3px;">
+                Fabian Lukassen · fabian.lukassen@uni-goettingen.de · scan for live demo
+              </div>
+            </div>
+          </div>
+          <div class="logo-strip" style="padding-right:34px;">
+            <img src="./assets/logos/emnlp2026_logo.png" alt="EMNLP 2026" style="height:28px;" />
+            <img src="./assets/logos/goettingen_logo.svg" alt="University of Göttingen" style="height:24px;" />
+            <img src="./assets/logos/hsbi_logo_black.svg" alt="HSBI" style="height:17px;" />
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </div>
+
+  <!-- Scrollable Modal Overlay (used on Slide 16 for Full Script & result.report() output) -->
+  <div class="cafe-modal-overlay" id="cafe-modal-overlay" aria-hidden="true">
+    <div class="cafe-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="cafe-modal-title">
+      <div class="cafe-modal-header">
+        <div>
+          <div class="cafe-modal-kicker" id="cafe-modal-kicker"></div>
+          <div class="cafe-modal-title" id="cafe-modal-title"></div>
+        </div>
+        <button class="cafe-modal-close" id="cafe-modal-close" type="button" aria-label="Close modal">× Close (Esc)</button>
+      </div>
+      <div class="cafe-modal-body" id="cafe-modal-body" tabindex="0"></div>
+    </div>
+  </div>
+
+  <script src="./assets/reveal/reveal.js"></script>
+  <script src="./interactive.js"></script>
+</body>
+</html>
