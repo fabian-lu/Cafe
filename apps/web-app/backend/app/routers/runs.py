@@ -20,6 +20,11 @@ _FILTER_CACHE: dict[tuple, dict] = {}
 # stream reports that no run is active in this process
 _NO_TASK_GRACE_S = 2.0
 
+# SSE response headers: tell reverse proxies (nginx, a Next.js `rewrites()` proxy, …) not to
+# buffer or transform the stream — otherwise progress events arrive in one burst at the end
+# of the run instead of live
+_SSE_HEADERS = {"Cache-Control": "no-cache, no-transform", "X-Accel-Buffering": "no"}
+
 router = APIRouter(prefix="/api", tags=["runs"])
 
 
@@ -94,7 +99,7 @@ async def stream_progress(id_: int):
             if p.get("status") in ("done", "failed"):
                 break
             await asyncio.sleep(0.5)
-    return StreamingResponse(gen(), media_type="text/event-stream")
+    return StreamingResponse(gen(), media_type="text/event-stream", headers=dict(_SSE_HEADERS))
 
 
 @router.get("/studies/{id_}/dimensions")
