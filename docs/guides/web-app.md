@@ -53,8 +53,10 @@ shows it like any other study, without re-running anything.
    `{` (write `{{` / `}}` for a literal brace) — is refused right away with cafe-core's
    message, instead of failing when the study runs.
 3. **New study** — choose which stages/parameters to vary as factors, the questions, a
-   judge and rubric, and the number of replications. CAFE shows the configuration count
-   and a cost/time estimate before you commit.
+   judge and rubric, and the number of replications. The draft shows configurations, planned
+   answers and judge calls across all dimensions without running the pipeline. An answer
+   can involve zero or several model requests. **Measure time & cost** runs one input
+   through each configuration and can incur charges. It excludes judging time and cost.
 4. **Run** — launch it and watch **live progress** stream as cells complete. A run
    executes inside the backend process: if the backend restarts mid-run, the study is
    marked **failed** and can be re-run from its page (the run starts over).

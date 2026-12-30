@@ -68,6 +68,7 @@ export const api = {
   restoreStudy: (id) => post(`/studies/${id}/restore`, {}),
   deleteStudy: (id) => del(`/studies/${id}`),
   runStudy: (id) => post(`/studies/${id}/run`, {}),
+  studyPlan: (id) => get(`/studies/${id}/plan`),
   estimateStudy: (id) => post(`/studies/${id}/estimate`, {}),
   results: (id, dimension, filter) => {
     const params = new URLSearchParams();

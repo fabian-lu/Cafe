@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import StreamingResponse
@@ -40,6 +41,14 @@ async def run_study(id_: int, db: AsyncSession = Depends(get_session)):
         raise HTTPException(409, "study is already running")
     runner.launch(id_)
     return {"status": "running"}
+
+
+@router.get("/studies/{id_}/plan")
+async def study_plan(id_: int, db: Annotated[AsyncSession, Depends(get_session)]):
+    """Read the design counts without starting the measured preflight."""
+    if await db.get(models.Study, id_) is None:
+        raise HTTPException(404, "study not found")
+    return await runner.plan_study(id_)
 
 
 @router.post("/studies/{id_}/estimate")
