@@ -344,6 +344,19 @@ def _timing(answers) -> dict[str, Any]:
     }
 
 
+async def plan_study(study_id: int) -> dict[str, int]:
+    """Count planned work without executing the pipeline or any judging passes."""
+    study, _, extra_dims = await _load_study_objects(study_id)
+    plan = study.plan()
+    # Study.plan() includes the primary rubric. Each extra rubric gets a separate pass.
+    extra_calls = len(extra_dims) * plan["runs"] * study.judge_replications
+    return {
+        "configs": plan["configs"],
+        "answers": plan["runs"],
+        "judge_calls": plan.get("judge_calls", 0) + extra_calls,
+    }
+
+
 async def estimate_study(study_id: int) -> dict[str, Any]:
     """Preflight the study (one input through every configuration, no judging) → cost/time estimate
     for the full run + design warnings. Makes real calls, so it takes a moment (hence the UI spinner)."""

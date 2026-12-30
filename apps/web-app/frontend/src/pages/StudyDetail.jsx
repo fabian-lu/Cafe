@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import { DEMO } from "../lib/demo.js";
 import { api, isJudgingPhase, phaseLabel } from "../lib/api.js";
 import Breadcrumb from "../components/Breadcrumb.jsx";
 import { useConfirm } from "../components/ConfirmModal.jsx";
@@ -56,6 +57,7 @@ export default function StudyDetail() {
   const [err, setErr] = useState(null);
   const [prog, setProg] = useState(null);
   // estimate flow
+  const [plan, setPlan] = useState(null);
   const [est, setEst] = useState(null);
   const [estimating, setEstimating] = useState(false);
   const [estErr, setEstErr] = useState(null);
@@ -120,6 +122,16 @@ export default function StudyDetail() {
   const judging = isJudgingPhase(prog?.phase);
   const pct = prog && prog.total ? Math.round((prog.done / prog.total) * 100) : 0;
   const isDraft = study && study.status === "draft" && !running;
+  useEffect(() => {
+    if (!isDraft || DEMO || !canRun || String(study.id) !== id) return;
+    let active = true;
+    setPlan(null);
+    api.studyPlan(id)
+      .then((counts) => { if (active) setPlan(counts); })
+      .catch(() => { if (active) setPlan({ unavailable: true }); });
+    return () => { active = false; };
+  }, [id, isDraft, canRun, study?.id]);
+
   const runTime = timing ? (timing.run_wall_s ?? timing.wall_s) : null;
 
   return (
@@ -184,10 +196,21 @@ export default function StudyDetail() {
             <>
               <div className="section-label">Estimate</div>
               <div className="card" style={{ marginBottom: 16 }}>
+                {plan?.unavailable && <div className="hint">Run counts unavailable. Preflight requires a separate request.</div>}
+                {plan?.configs != null && (
+                  <div style={{ marginBottom: 12 }}>
+                    <div style={GRID}>
+                      <Stat label="configurations" value={plan.configs} />
+                      <Stat label="planned answers" value={plan.answers} />
+                      <Stat label="planned judge calls" value={plan.judge_calls} />
+                    </div>
+                    <div className="hint">No model calls needed for these counts. Each answer may require multiple requests.</div>
+                  </div>
+                )}
                 {!est && !estimating && (
                   <div className="row-between" style={{ flexWrap: "wrap", gap: 12 }}>
-                    <div className="hint" style={{ margin: 0 }}>Runs one input through every configuration to project the full run's time & cost.</div>
-                    <button className="btn" onClick={estimate}>Estimate time & cost</button>
+                    <div className="hint" style={{ margin: 0 }}>Preflight runs one input per configuration. It makes real calls and may incur charges.</div>
+                    <button className="btn" onClick={estimate}>Measure time &amp; cost</button>
                   </div>
                 )}
                 {estimating && <Spinner label="estimating — running one input through each configuration…" />}
@@ -198,7 +221,7 @@ export default function StudyDetail() {
                       <Stat label="full run" value={`${est.estimate.total_cells} cells`} />
                       <Stat label="≈ compute time" value={fmtSecs(est.estimate.est_total_compute_s)} />
                       <Stat label="≈ cost" value={est.estimate.est_total_cost_usd != null ? `$${est.estimate.est_total_cost_usd}` : "n/a"} />
-                      <Stat label="judge calls" value={est.judge_calls ?? "—"} />
+                      {plan?.configs == null && <Stat label="judge calls" value={est.judge_calls ?? "—"} />}
                     </div>
                     <div className="hint" style={{ marginTop: 10 }}>
                       compute time is summed across cells — wall-clock is lower with parallelism; judging time isn't included.</div>
@@ -207,7 +230,7 @@ export default function StudyDetail() {
                         {est.warnings.map((w, i) => <div key={i} className="hint" style={{ color: "var(--amber-soft)" }}>⚠ {w}</div>)}
                       </div>
                     )}
-                    <button className="btn btn-sm" style={{ marginTop: 12 }} onClick={estimate}>re-estimate</button>
+                    <button className="btn btn-sm" style={{ marginTop: 12 }} onClick={estimate}>Repeat preflight (real calls)</button>
                   </div>
                 )}
               </div>
